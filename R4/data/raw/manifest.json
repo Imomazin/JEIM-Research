@@ -1,0 +1,18 @@
+[
+  {
+    "file": "ai4i2020.zip",
+    "url": "https://archive.ics.uci.edu/static/public/601/ai4i+2020+predictive+maintenance+dataset.zip",
+    "sha256": "f601f14294bcf190f9d720676b7f0aea46a26cde9ab8ebc7b4f8174d9d26b252",
+    "bytes": 522170,
+    "members": [
+      "ai4i2020.csv"
+    ],
+    "status": "downloaded"
+  },
+  {
+    "file": "cmapss.zip",
+    "url": "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  }
+]
