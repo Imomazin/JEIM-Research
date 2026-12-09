@@ -1,0 +1,44 @@
+name: JEIM OECD direct
+on:
+  push:
+    paths:
+      - '.github/workflows/jeim-oecd-direct.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=jeim-r4-oecd-2026
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "JEIM R4 OECD 2026" --notes "Original OECD archives; split assets concatenate in lexical order. Source URLs in R4/data/oecd2026-urls.txt. Subject to OECD terms."
+          mkdir -p /tmp/oecd
+          failures=0
+          while IFS= read -r url; do
+            name=${url##*/}
+            cd /tmp/oecd
+            if curl -fL --retry 3 --connect-timeout 60 "$url" -o "$name"; then
+              if [[ "$name" == *.zip ]] && ! unzip -tq "$name"; then failures=$((failures+1)); rm -f "$name"; continue; fi
+              sha256sum "$name" > "$name.sha256"
+              if [[ $(stat -c%s "$name") -gt 1900000000 ]]; then
+                split -b 1800M -d -a 3 "$name" "$name.part"
+                gh release upload "$tag" "$name".part* "$name.sha256" --clobber --repo "$GITHUB_REPOSITORY"
+                rm -f "$name".part*
+              else
+                gh release upload "$tag" "$name" "$name.sha256" --clobber --repo "$GITHUB_REPOSITORY"
+              fi
+              rm -f "$name" "$name.sha256"
+            else
+              failures=$((failures+1))
+              rm -f "$name"
+            fi
+          done < "$GITHUB_WORKSPACE/R4/data/oecd2026-urls.txt"
+          test "$failures" -eq 0
