@@ -1,0 +1,44 @@
+name: JEIM R4 acquire
+on:
+  push:
+    paths:
+      - '.github/workflows/jeim-r4-acquire.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: python R4/data/acquire_public_data.py
+      - name: Acquire OECD archives
+        run: |
+          python - <<'PY'
+          import urllib.request,re,pathlib,html,json,hashlib
+          from urllib.parse import urljoin
+          page='https://www.oecd.org/en/data/datasets/inter-country-input-output-tables.html'
+          req=urllib.request.Request(page,headers={'User-Agent':'Mozilla/5.0'})
+          body=urllib.request.urlopen(req,timeout=120).read().decode()
+          urls=sorted(set(urljoin(page,html.unescape(x)) for x in re.findall(r'href="([^"]+)"',body) if re.search(r'\.zip(?:\?|$)',x,re.I)))
+          root=pathlib.Path('R4/data/raw/oecd');root.mkdir(parents=True,exist_ok=True)
+          (root/'archive-links.json').write_text(json.dumps(urls,indent=2))
+          for i,url in enumerate(urls):
+              try:
+                  p=root/(str(i)+'-'+url.split('/')[-1].split('?')[0])
+                  urllib.request.urlretrieve(url,p)
+              except Exception as e: print(url,e)
+          PY
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JEIM-R4-raw-data
+          path: R4/data/raw
+          retention-days: 90
+      - name: Commit small files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          find R4/data/raw -type f -size -90M -print0 | xargs -0 -r git add --
+          git diff --cached --quiet || (git commit -m 'Archive acquired R4 datasets and manifests' && git push)
