@@ -1,0 +1,8 @@
+"requirement_id","flow_id","requirement_or_control","mechanism","assessment"
+"R01","F06","Access limited to designated partner","Access policy and BPN","Specified; implementation unknown"
+"R02","F06","Purpose restriction","Usage policy","Specified; implementation unknown"
+"R03","F06","Contract before transfer","EDC negotiation","Specified; implementation unknown"
+"R04","F07","Supplier secures notification broker","Supplier hosting and security","Specified; implementation unknown"
+"R05","F08","Feedback on processing","Notification mechanism","Specified; implementation unknown"
+"R06","F05","Common carbon calculation logic","Catena-X rulebook and certified Siemens application","Reported pilot; compliance not independently audited"
+"R07","F01","Standardised traceability exchange","Certified ONCITE DPS","Reported test; downstream coverage unknown"
