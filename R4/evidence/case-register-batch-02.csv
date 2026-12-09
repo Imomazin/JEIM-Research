@@ -1,0 +1,7 @@
+"case_id","arrangement","purpose","source_actor","recipient","data_class","evidence_status","url"
+"C01","Koller–BMW","Traceability","Koller","BMW","Production traceability","Test completed; production not established","https://catena-x.net/success-stories/certified-production/"
+"C02","BMW–Bosch–DENSO","Quality management","BMW","Suppliers","Fleet field data","Implementation reported; aggregate outcomes","https://catena-x.net/success-stories/quality-management/"
+"C03","BMW–Covestro–Siemens","Carbon footprint","Covestro / BMW","BMW / partners","Component carbon data","Pilot using real data","https://newsroom.bmwgroup.com/global/bmw-group-enters-next-phase-with-catena-x-carbon-measurements-from-raw-material-through-to-end-product-modelled-in-a-data-chain-for-the-first-time"
+"C04","Henkel supplier arrangement","Battery passport","Supplier","Henkel","Battery passport submodel","Documented procedure; execution unverified","https://userguide.cofinity-x.com/en/articles/867245-supplier-guide-battery-pass-data-sharing-with-henkel"
+"C05","BMW–Think-it","Connector deployment","BMW","Data space participants","Data assets unspecified","Production-grade infrastructure reported; individual flows unverified","https://think-it.io/case-study/BMW-data-sharing"
+"C06","BMW–Siemens Advanta","Supply chain","BMW and suppliers","BMW and suppliers","Quality and sustainability","Scaling initiative; individual transactions unverified","https://www.siemens-advanta.com/cases/bmw-catena-x-transformation"
