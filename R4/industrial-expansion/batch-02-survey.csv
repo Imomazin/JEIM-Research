@@ -1,0 +1,14 @@
+source_id,category,percentage
+SURVEY,traceability,83
+SURVEY,quality assurance,83
+SURVEY,sustainability,50
+SURVEY,circular economy,50
+SURVEY,capacity management,50
+SURVEY,manufacturing as a service,50
+SURVEY,logistics planning,33
+SURVEY,just in time production,17
+SURVEY,machine data,67
+SURVEY,sensor data,67
+SURVEY,quality data,67
+SURVEY,performance data,67
+SURVEY,order status,50
