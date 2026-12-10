@@ -1,0 +1,22 @@
+policy_id,policy,v5_documented_support,v6_documented_support,evidence_type
+1,Unrestricted usage,1,1,documented capability not deployment
+2,Connector restriction,1,1,documented capability not deployment
+3,Application restriction,0,0,documented capability not deployment
+4,Interval restriction,1,1,documented capability not deployment
+5,Duration restriction,1,1,documented capability not deployment
+6,Location restriction,0,0,documented capability not deployment
+7,Perpetual sale,0,0,documented capability not deployment
+8,Rental,0,0,documented capability not deployment
+9,Role restriction,0,0,documented capability not deployment
+10,Purpose restriction,0,0,documented capability not deployment
+11,Event restriction,0,0,documented capability not deployment
+12,Usage count,1,1,documented capability not deployment
+13,Security profile,0,1,documented capability not deployment
+14,Timed deletion,1,1,documented capability not deployment
+15,Transit modification,0,0,documented capability not deployment
+16,At-rest modification,0,0,documented capability not deployment
+17,Local logging,1,1,documented capability not deployment
+18,Remote notification,1,1,documented capability not deployment
+19,Third-party policy attachment,0,0,documented capability not deployment
+20,Encrypted distribution,0,0,documented capability not deployment
+21,State restriction,0,0,documented capability not deployment
