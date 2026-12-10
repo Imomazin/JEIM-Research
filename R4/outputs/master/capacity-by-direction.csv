@@ -1,0 +1,5 @@
+Dimension,Direction,Documents governing the direction,With some capacity
+VER,IN,8,0
+VER,OUT,10,5
+ENF,IN,8,3
+ENF,OUT,10,5

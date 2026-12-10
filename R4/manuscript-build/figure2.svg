@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Liberation Sans, Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#ffffff"/>
+
+  <!-- column headings -->
+  <text x="40" y="52" font-size="21" font-weight="bold" fill="#1a1a1a">Evidence streams</text>
+  <text x="560" y="52" font-size="21" font-weight="bold" fill="#1a1a1a">Harmonised database</text>
+  <text x="990" y="52" font-size="21" font-weight="bold" fill="#1a1a1a">Analyses</text>
+  <text x="1330" y="52" font-size="21" font-weight="bold" fill="#1a1a1a">Assessment</text>
+
+  <!-- stream 1 -->
+  <rect x="40" y="80" width="440" height="160" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="60" y="114" font-size="19" font-weight="bold">Manufacturer arrangements (class D)</text>
+  <text x="60" y="144" font-size="16" fill="#333">12 licences, agreements, terms, annexes and</text>
+  <text x="60" y="166" font-size="16" fill="#333">Data Act notices from 9 corporate groups</text>
+  <text x="60" y="196" font-size="16" fill="#333">11 arrangements after contract-over-notice</text>
+  <text x="60" y="218" font-size="16" fill="#333">precedence; 1 platform configuration</text>
+
+  <!-- stream 2 -->
+  <rect x="40" y="270" width="440" height="160" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="60" y="304" font-size="19" font-weight="bold">Ecosystem rules and specifications (E, F)</text>
+  <text x="60" y="334" font-size="16" fill="#333">Catena-X governance (2024 and 2025), contract</text>
+  <text x="60" y="356" font-size="16" fill="#333">rules, policy standard, DCM and battery-pass</text>
+  <text x="60" y="378" font-size="16" fill="#333">guides; IDS connector v5 and v6, IDS rulebook</text>
+  <text x="60" y="408" font-size="16" fill="#333">9 documents, 2 dated version pairs</text>
+
+  <!-- stream 3 -->
+  <rect x="40" y="460" width="440" height="160" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="60" y="494" font-size="19" font-weight="bold">Application reports (B, C, G)</text>
+  <text x="60" y="524" font-size="16" fill="#333">BMW procurement and quality data; Koller,</text>
+  <text x="60" y="546" font-size="16" fill="#333">BMW-Covestro, Flex and T-Systems pilots;</text>
+  <text x="60" y="568" font-size="16" fill="#333">SCSN network description</text>
+  <text x="60" y="598" font-size="16" fill="#333">7 reports; participant-authored</text>
+
+  <!-- excluded -->
+  <rect x="40" y="650" width="440" height="128" fill="#f2f2f2" stroke="#9e9e9e" stroke-width="1.5" stroke-dasharray="7,5"/>
+  <text x="60" y="684" font-size="18" font-weight="bold" fill="#444">Excluded or not reviewed</text>
+  <text x="60" y="712" font-size="16" fill="#444">unreadable or unavailable sources (4), duplicates (3),</text>
+  <text x="60" y="734" font-size="16" fill="#444">input-output tables and simulated datasets,</text>
+  <text x="60" y="756" font-size="16" fill="#444">archived files not read in this study (27)</text>
+
+  <!-- arrows to db -->
+  <line x1="480" y1="160" x2="556" y2="300" stroke="#1a1a1a" stroke-width="2" marker-end="url(#ah)"/>
+  <line x1="480" y1="350" x2="556" y2="350" stroke="#1a1a1a" stroke-width="2" marker-end="url(#ah)"/>
+  <line x1="480" y1="540" x2="556" y2="400" stroke="#1a1a1a" stroke-width="2" marker-end="url(#ah)"/>
+
+  <!-- database -->
+  <rect x="560" y="80" width="370" height="540" fill="#f2f2f2" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="580" y="116" font-size="17" font-weight="bold">A  Source register (evidence class)</text>
+  <text x="580" y="152" font-size="17" font-weight="bold">B  Arrangements and configuration</text>
+  <text x="580" y="188" font-size="17" font-weight="bold">C  Directional flows</text>
+  <text x="580" y="224" font-size="17" font-weight="bold">D  Direction-specific coding</text>
+  <text x="604" y="248" font-size="15" fill="#333">7 dimensions x 2 directions, locator</text>
+  <text x="604" y="268" font-size="15" fill="#333">and justification for every cell</text>
+  <text x="580" y="304" font-size="17" font-weight="bold">E  Technical enforcement</text>
+  <text x="580" y="340" font-size="17" font-weight="bold">F  Contradictory and boundary cases</text>
+  <text x="580" y="376" font-size="17" font-weight="bold">G  Dated version comparisons</text>
+  <text x="580" y="412" font-size="17" font-weight="bold">H  Exclusions and duplicates</text>
+  <line x1="580" y1="440" x2="910" y2="440" stroke="#9e9e9e" stroke-width="1"/>
+  <text x="580" y="470" font-size="15" fill="#333">Rules: silence is not permission;</text>
+  <text x="580" y="492" font-size="15" fill="#333">contract prevails over notice; later dated</text>
+  <text x="580" y="514" font-size="15" fill="#333">version prevails; restrictiveness kept apart</text>
+  <text x="580" y="536" font-size="15" fill="#333">from technical capability, implementation</text>
+  <text x="580" y="558" font-size="15" fill="#333">and compliance evidence</text>
+  <text x="580" y="596" font-size="15" fill="#444">One coder (AI-assisted); no second coder</text>
+
+  <!-- arrows to analyses -->
+  <line x1="930" y1="170" x2="986" y2="150" stroke="#1a1a1a" stroke-width="2" marker-end="url(#ah)"/>
+  <line x1="930" y1="330" x2="986" y2="330" stroke="#1a1a1a" stroke-width="2" marker-end="url(#ah)"/>
+  <line x1="930" y1="500" x2="986" y2="510" stroke="#1a1a1a" stroke-width="2" marker-end="url(#ah)"/>
+
+  <!-- analyses -->
+  <rect x="990" y="80" width="290" height="150" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="1008" y="112" font-size="18" font-weight="bold">Paired direction</text>
+  <text x="1008" y="134" font-size="18" font-weight="bold">comparisons</text>
+  <text x="1008" y="164" font-size="15" fill="#333">counts by dimension, group and</text>
+  <text x="1008" y="184" font-size="15" fill="#333">configuration; 6 sensitivity</text>
+  <text x="1008" y="204" font-size="15" fill="#333">specifications; no inference</text>
+
+  <rect x="990" y="260" width="290" height="150" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="1008" y="292" font-size="18" font-weight="bold">Role-based rule and</text>
+  <text x="1008" y="314" font-size="18" font-weight="bold">enforcement analysis</text>
+  <text x="1008" y="344" font-size="15" fill="#333">who is bound, where checks run,</text>
+  <text x="1008" y="364" font-size="15" fill="#333">failure behaviour, version change</text>
+
+  <rect x="990" y="440" width="290" height="150" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="1008" y="472" font-size="18" font-weight="bold">Flow register</text>
+  <text x="1008" y="494" font-size="18" font-weight="bold">applications</text>
+  <text x="1008" y="524" font-size="15" fill="#333">13 arrangements; 7 inbound</text>
+  <text x="1008" y="544" font-size="15" fill="#333">requirements; design, capability,</text>
+  <text x="1008" y="564" font-size="15" fill="#333">implementation, compliance</text>
+
+  <!-- arrows to assessment -->
+  <line x1="1280" y1="155" x2="1326" y2="290" stroke="#1a1a1a" stroke-width="2" marker-end="url(#ah)"/>
+  <line x1="1280" y1="335" x2="1326" y2="335" stroke="#1a1a1a" stroke-width="2" marker-end="url(#ah)"/>
+  <line x1="1280" y1="515" x2="1326" y2="380" stroke="#1a1a1a" stroke-width="2" marker-end="url(#ah)"/>
+
+  <!-- assessment -->
+  <rect x="1330" y="200" width="230" height="270" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="1348" y="234" font-size="18" font-weight="bold">Proposition</text>
+  <text x="1348" y="256" font-size="18" font-weight="bold">evidence matrix</text>
+  <text x="1348" y="290" font-size="15" fill="#333">P1 to P4 and five</text>
+  <text x="1348" y="310" font-size="15" fill="#333">boundary conditions</text>
+  <text x="1348" y="344" font-size="15" fill="#333">supported within setting;</text>
+  <text x="1348" y="364" font-size="15" fill="#333">partially supported;</text>
+  <text x="1348" y="384" font-size="15" fill="#333">consistent; contradicted;</text>
+  <text x="1348" y="404" font-size="15" fill="#333">indeterminate; not assessed</text>
+  <text x="1348" y="444" font-size="15" fill="#444">no causal claims</text>
+
+  <!-- theory input -->
+  <rect x="990" y="650" width="570" height="128" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="1008" y="684" font-size="18" font-weight="bold">Structured synthesis of competing explanations</text>
+  <text x="1008" y="712" font-size="15" fill="#333">8 traditions; 29 closest competitors searched on Crossref; each</text>
+  <text x="1008" y="734" font-size="15" fill="#333">competitor stated with its prediction and the observation that</text>
+  <text x="1008" y="756" font-size="15" fill="#333">would favour it over the proposed mechanism</text>
+  <line x1="1445" y1="650" x2="1445" y2="474" stroke="#1a1a1a" stroke-width="2" marker-end="url(#ah)"/>
+
+  <text x="40" y="836" font-size="15" fill="#333">Evidence classes: B reported operational with identifiable participants; C real-data pilot; D contractual authorisation or requirement; E technical specification;</text>
+  <text x="40" y="858" font-size="15" fill="#333">F ecosystem governance requirement; G proposed or planned. No source in classes A (independently documented operation) or H (inference) was used as evidence.</text>
+</svg>

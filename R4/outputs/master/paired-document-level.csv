@@ -1,0 +1,57 @@
+Document,Dimension,Inbound,Outbound,Result
+S-ABBDP,PUR,Qualified,Silent,Inbound stronger
+S-ABBDP,ONW,Silent,Silent,Equal
+S-ABBDP,VER,Silent,Silent,Equal
+S-ABBDP,ENF,Qualified,Silent,Inbound stronger
+S-ABBDP,PTM,Qualified,Silent,Inbound stronger
+S-ABBDP,COM,Silent,Silent,Equal
+S-ABBL,ONW,Permissive,Restrictive,Outbound stronger
+S-ABBMC,PUR,Qualified,Silent,Inbound stronger
+S-ABBMC,DER,Silent,Silent,Equal
+S-ABBMC,ONW,Silent,Qualified,Outbound stronger
+S-ABBMC,VER,Silent,Silent,Equal
+S-ABBMC,ENF,Silent,Silent,Equal
+S-ABBMC,PTM,Qualified,Silent,Inbound stronger
+S-ABBMC,COM,Silent,Qualified,Outbound stronger
+S-BAU,PUR,Qualified,Silent,Inbound stronger
+S-BAU,DER,Silent,Silent,Equal
+S-BAU,ONW,Restrictive,Silent,Inbound stronger
+S-BAU,VER,Silent,Silent,Equal
+S-BAU,ENF,Qualified,Silent,Inbound stronger
+S-BAU,PTM,Qualified,Silent,Inbound stronger
+S-BAU,COM,Silent,Qualified,Outbound stronger
+S-IDW,PUR,Silent,Silent,Equal
+S-IDW,DER,Silent,Silent,Equal
+S-IDW,ONW,Silent,Qualified,Outbound stronger
+S-IDW,VER,Silent,Silent,Equal
+S-IDW,ENF,Silent,Silent,Equal
+S-IDW,PTM,Qualified,Silent,Inbound stronger
+S-IDW,COM,Silent,Silent,Equal
+S-KALA,PUR,Qualified,Qualified,Equal
+S-KALA,DER,Permissive,Restrictive,Outbound stronger
+S-KALA,ONW,Qualified,Restrictive,Outbound stronger
+S-KALA,VER,Silent,Qualified,Outbound stronger
+S-KALA,ENF,Silent,Qualified,Outbound stronger
+S-KALA,PTM,Permissive,Silent,Outbound stronger
+S-KALA,COM,Restrictive,Restrictive,Equal
+S-KALN,PUR,Permissive,Qualified,Outbound stronger
+S-KALN,DER,Permissive,Restrictive,Outbound stronger
+S-KALN,ONW,Qualified,Restrictive,Outbound stronger
+S-KALN,VER,Silent,Silent,Equal
+S-KALN,ENF,Qualified,Silent,Inbound stronger
+S-KALN,PTM,Permissive,Silent,Outbound stronger
+S-KALN,COM,Silent,Restrictive,Outbound stronger
+S-KOM,PUR,Qualified,Permissive,Inbound stronger
+S-KOM,DER,Permissive,Qualified,Outbound stronger
+S-KOM,ONW,Qualified,Qualified,Equal
+S-KOM,VER,Silent,Restrictive,Outbound stronger
+S-KOM,ENF,Silent,Restrictive,Outbound stronger
+S-KOM,PTM,Permissive,Qualified,Outbound stronger
+S-KOM,COM,Restrictive,Restrictive,Equal
+S-SAN,PUR,Permissive,Restrictive,Outbound stronger
+S-SAN,DER,Permissive,Restrictive,Outbound stronger
+S-SAN,ONW,Qualified,Restrictive,Outbound stronger
+S-SAN,VER,Silent,Restrictive,Outbound stronger
+S-SAN,ENF,Silent,Restrictive,Outbound stronger
+S-SAN,PTM,Silent,Qualified,Outbound stronger
+S-SAN,COM,Silent,Restrictive,Outbound stronger

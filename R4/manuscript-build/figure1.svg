@@ -98,7 +98,7 @@
   <text x="380" y="592" font-size="17" text-anchor="middle" font-weight="bold">Change in data use</text>
   <text x="380" y="616" font-size="15" text-anchor="middle">new processors or training</text>
   <path d="M380,560 L380,412" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#ah)"/>
-  <rect x="352" y="482" width="56" height="34" fill="#1a1a1a"/><text x="380" y="505" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">P5</text>
+  <rect x="352" y="482" width="56" height="34" fill="#1a1a1a"/><text x="380" y="505" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">P4</text>
 
   <rect x="490" y="560" width="200" height="74" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
   <text x="590" y="592" font-size="17" text-anchor="middle" font-weight="bold">Dispersion</text>
@@ -124,17 +124,17 @@
     <text x="60" y="752">No data reach the host</text>
     <text x="360" y="752">Statute imposes the same duty</text>
     <text x="700" y="752">Negotiated terms with</text>
-    <text x="1010" y="752">Shared rulebook with</text>
+    <text x="1010" y="752">Shared rulebook binding</text>
     <text x="1290" y="752">Source controls an</text>
     <text x="60" y="776" fill="#444">(Dürr case)</text>
     <text x="360" y="776">in both directions (Bauer case)</text>
     <text x="700" y="776">countervailing power</text>
-    <text x="1010" y="776">symmetric enforcement</text>
+    <text x="1010" y="776">both roles (Catena-X)</text>
     <text x="1290" y="776">enforcement point</text>
   </g>
   <path d="M1100,680 L1100,600" stroke="#777" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ahg)"/>
-  <text x="1115" y="645" font-size="15" fill="#444">moderate P1 to P5</text>
-  <text x="60" y="812" font-size="15" fill="#444">Dashed elements: lower capacity or conditional relationships. Labels P1 to P5 mark the propositions; none is tested causally.</text>
+  <text x="1115" y="645" font-size="15" fill="#444">moderate P1 to P4</text>
+  <text x="60" y="812" font-size="15" fill="#444">Dashed elements: lower capacity or conditional relationships. Labels P1 to P4 mark the propositions; none is tested causally.</text>
 
   <!-- legend line -->
   <text x="40" y="866" font-size="15" fill="#333">Solid boxes: capacity high for the protected party. Dashed boxes: capacity lower. Italic labels: the four conditions of downstream obligation attenuation. A gap requires positive evidence of non-coverage.</text>

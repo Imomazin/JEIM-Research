@@ -12,63 +12,45 @@ DIMNAME = {'PUR': 'Purpose limitation', 'DER': 'Derived data and model use', 'ON
 CATS = ['Restrictive', 'Qualified', 'Silent', 'Permissive']
 MAIN = {'Restrictive': 3, 'Qualified': 2, 'Silent': 1, 'Permissive': 0}
 
-# ---------------------------------------------------------------- Table III from the coding
+# ---------------------------------------------------------------- Table III from the master coding
+import sys
+sys.path.insert(0, '/home/claude/jeim-research/R4/master')
+from master_coding import C as MC
+ARR = ['S-KOM', 'S-VTR', 'S-ABBL', 'S-ABBDP', 'S-ABBMC', 'S-SAN', 'S-KALA', 'S-CAT', 'S-BAU', 'S-DUR', 'S-IDW']
+
+
 def results_table():
-    rows = []
-    tot = {d: Counter() for d in ('SRC>MFR', 'MFR>USR')}
-    pair = Counter()
-    for dim in DIMS:
-        cells = {}
-        for dirn in ('SRC>MFR', 'MFR>USR'):
-            c = Counter(r[dim] for r in CODING if r['direction'] == dirn and r[dim] in CATS)
-            tot[dirn].update(c)
-            n = sum(c.values())
-            cells[dirn] = (c, n)
-        p = Counter()
-        docs = {r['doc_id'] for r in CODING}
-        for d in sorted(docs):
-            a = [r for r in CODING if r['doc_id'] == d and r['direction'] == 'SRC>MFR']
-            b = [r for r in CODING if r['doc_id'] == d and r['direction'] == 'MFR>USR']
-            if a and b and a[0][dim] in MAIN and b[0][dim] in MAIN:
-                x, y = MAIN[a[0][dim]], MAIN[b[0][dim]]
-                p['M' if y > x else 'S' if x > y else 'E'] += 1
-        pair.update(p)
-        fmt = lambda c, n: f"{c['Restrictive']} / {c['Qualified']} / {c['Silent']} / {c['Permissive']} ({n})"
-        rows.append([DIMNAME[dim] + f' ({dim})', fmt(*cells['SRC>MFR']), fmt(*cells['MFR>USR']),
-                     f"{p['M']} / {p['E']} / {p['S']}"])
-    fmt2 = lambda c: f"{c['Restrictive']} / {c['Qualified']} / {c['Silent']} / {c['Permissive']} ({sum(c.values())})"
-    rows.append(['All dimensions', fmt2(tot['SRC>MFR']), fmt2(tot['MFR>USR']), f"{pair['M']} / {pair['E']} / {pair['S']}"])
-    assert (pair['M'], pair['E'], pair['S']) == (19, 10, 7), pair
-    assert tot['MFR>USR']['Restrictive'] == 22 and sum(tot['MFR>USR'].values()) == 57
-    assert tot['SRC>MFR']['Restrictive'] == 2 and sum(tot['SRC>MFR'].values()) == 42
-    return {'caption': 'Table III. Coded governance terms by dimension and flow direction, nine published documents',
-            'widths': [28, 26, 26, 20],
-            'header': ['Dimension', 'Source to manufacturer: restrictive / qualified / silent / permissive (cells)',
-                       'Manufacturer to user: restrictive / qualified / silent / permissive (cells)',
-                       'Paired comparisons: manufacturer stronger / equal / source stronger'],
-            'rows': rows,
-            'note': 'Note: Cells coded outside scope or no flow are excluded from the counts. Paired comparisons use the six documents coded in both directions and the main ordinal scale (restrictive 3, qualified 2, silent 1, permissive 0); on the sensitivity scale the totals are 18, 11 and 7. Codes describe published terms. Source: Coding of ABB (n.d.), BAUER Maschinen (n.d.), Caterpillar (n.d.), Dürr Systems (n.d.), idealworks (2025), Kalmar (2025), Komatsu (2025), Sandvik (2025) and Volvo Trucks (2025); see Appendix B.'}
-
-
-def coding_table():
-    short = {'Restrictive': 'R', 'Qualified': 'Q', 'Silent': 'S', 'Permissive': 'P', 'Outside scope': 'O', 'No flow': 'N'}
-    cite = {'KOM': 'Komatsu (2025)', 'VTR': 'Volvo Trucks (2025)', 'ABBL': 'ABB (n.d.)', 'SAN': 'Sandvik (2025)',
-            'KAL': 'Kalmar (2025)', 'CAT': 'Caterpillar (n.d.)', 'BAU': 'BAUER Maschinen (n.d.)',
-            'DUR': 'Dürr Systems (n.d.)', 'IDW': 'idealworks (2025)'}
-    rows = []
+    # reproduction check on the interim nine-document coding
+    tot0 = {d: Counter() for d in ('SRC>MFR', 'MFR>USR')}
     for r in CODING:
-        rows.append([cite[r['doc_id']], r['doc_type'], 'Source to manufacturer' if r['direction'] == 'SRC>MFR' else 'Manufacturer to user']
-                    + [short[r[d]] for d in DIMS] + [r['locators'] if r['locators'] != 'n/a' else ''])
-    return {'caption': 'Table BI. Direction-specific codes for each document',
-            'widths': [14, 12, 12] + [4] * 7 + [30],
-            'header': ['Document', 'Type', 'Direction'] + DIMS + ['Locators'],
+        tot0[r['direction']].update(r[d] for d in DIMS if r[d] in CATS)
+    assert tot0['MFR>USR']['Restrictive'] == 22 and sum(tot0['MFR>USR'].values()) == 57
+    assert tot0['SRC>MFR']['Restrictive'] == 2 and sum(tot0['SRC>MFR'].values()) == 42
+    rows, tin, tout, pair = [], Counter(), Counter(), Counter()
+    fmt = lambda c: f"{c['Restrictive']} / {c['Qualified']} / {c['Silent']} / {c['Permissive']} ({sum(c[k] for k in CATS)})"
+    for dim in DIMS:
+        ci = Counter(MC[(x, 'IN')][dim][0] for x in ARR)
+        co = Counter(MC[(x, 'OUT')][dim][0] for x in ARR)
+        p = Counter()
+        for x in ARR:
+            a, b = MC[(x, 'IN')][dim][0], MC[(x, 'OUT')][dim][0]
+            if a in MAIN and b in MAIN:
+                p['M' if MAIN[b] > MAIN[a] else 'E' if MAIN[b] == MAIN[a] else 'S'] += 1
+        tin.update(ci); tout.update(co); pair.update(p)
+        rows.append([DIMNAME[dim] + f' ({dim})', fmt(ci), fmt(co), f"{p['M']} / {p['E']} / {p['S']}"])
+    rows.append(['All dimensions', fmt(tin), fmt(tout), f"{pair['M']} / {pair['E']} / {pair['S']}"])
+    assert (pair['M'], pair['E'], pair['S']) == (21, 17, 11), pair
+    return {'caption': 'Table III. Coded governance terms by dimension and direction, eleven manufacturer arrangements',
+            'widths': [28, 26, 26, 20],
+            'header': ['Dimension', 'Inbound, protecting the source: restrictive / qualified / silent / permissive (cells)',
+                       'Outbound, protecting the data holder: restrictive / qualified / silent / permissive (cells)',
+                       'Paired comparisons: holder stronger / equal / source stronger'],
             'rows': rows,
-            'note': 'Note: R restrictive; Q qualified; S silent; P permissive; O outside scope; N no flow. Dimensions as in Table AI. Locators are clauses or passages of the cited document. Source: Coded for this paper.'}
+            'note': 'Note: Cells coded indeterminate, outside scope or no flow are excluded. Main ordinal scale: restrictive 3, qualified 2, silent 1, permissive 0. Sensitivity: alternative scale 20, 18, 11; silent cells excluded 8, 4, 1; contracts and terms only 17, 4, 1; without BAUER and idealworks 19, 10, 6; all twelve documents 26, 18, 12. The Kalmar annex prevails over the Kalmar notice. Source: Master database, Coding and Analysis sheets.'}
 
 
 TABLES = dict(T)
 TABLES['results'] = results_table()
-TABLES['coding'] = coding_table()
 
 # ---------------------------------------------------------------- blocks
 REFS = [l.strip() for l in open(BASE + 'references.txt') if l.strip()]
@@ -83,9 +65,8 @@ for chunk in re.split(r'\n\s*\n', SRC.strip()):
         k = chunk[8:].strip()
         blocks.append({'type': 'table', **TABLES[k]})
     elif chunk.startswith('::figure'):
-        blocks.append({'type': 'figure', 'path': BASE + 'figure1.png',
-                       'caption': 'Figure 1. Directional governance asymmetry: conditions, direction-specific capacity, attenuation and boundary conditions',
-                       'note': 'Note: P1 to P5 mark the propositions. The figure shows expected relationships, not established ones. Source: Developed for this paper.'})
+        name, cap, note = [x.strip() for x in chunk[9:].split('|')]
+        blocks.append({'type': 'figure', 'path': BASE + name + '.png', 'caption': cap, 'note': note})
     elif chunk == '::references':
         blocks.append({'type': 'heading', 'text': 'References'})
         for r in REFS:
