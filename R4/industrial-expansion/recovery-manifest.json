@@ -1,0 +1,44 @@
+[
+  {
+    "id": "CX",
+    "url": "https://catena-x.net/fileadmin/user_upload/Publikationen_und_WhitePaper_des_Vereins/CX_Operating_Modelv2.1_final.pdf",
+    "description": "normative operating model; binding ecosystem rules",
+    "status": "failed"
+  },
+  {
+    "id": "DCM",
+    "url": "https://eclipse-tractusx.github.io/docs-kits/25.12/kits/demand-and-capacity-management-kit/adoption-view/overview/",
+    "description": "historical specification; bilateral push endpoints; three prescribed policies",
+    "status": "failed"
+  },
+  {
+    "id": "KAL",
+    "url": "https://www.kalmarglobal.com/legal-notice/eu-data-act/",
+    "description": "alternate official domain; notice",
+    "status": "downloaded_unreviewed",
+    "bytes": 315644,
+    "sha256": "0ffa5bb59c86567fc7052fb4e7405aef8fc555f78416fcfb993f219d9c3581e7",
+    "retrieved_url": "https://www.kalmarglobal.com/legal-notice/eu-data-act/"
+  },
+  {
+    "id": "BMW",
+    "url": "https://www.bmwgroup.com/en/news/general/2025/catena-x-connects-digital-supply-chains.html",
+    "description": "corporate report 2025-12-11",
+    "status": "failed"
+  },
+  {
+    "id": "VOL",
+    "url": "https://www.volvoce.com/-/media/volvoce/global-site/about-us/data-act/volvo-ce-data-sharing-agreement_english.pdf?v=GuB4Pw",
+    "description": "agreement v1 2025-07-01",
+    "status": "failed"
+  },
+  {
+    "id": "KALANN",
+    "url": "https://www.kalmarglobal.com/4a652a/globalassets/footer/kalmar_data-annex.pdf",
+    "description": "additional contractual annex; distinct from notice",
+    "status": "downloaded_unreviewed",
+    "bytes": 96759,
+    "sha256": "0809f0a8a97123f8cac7255e6d2046c2788dcbeead10941bfa7b8de2f1ff17af",
+    "retrieved_url": "https://www.kalmarglobal.com/4a652a/globalassets/footer/kalmar_data-annex.pdf"
+  }
+]
