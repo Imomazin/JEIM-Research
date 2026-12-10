@@ -81,7 +81,7 @@ def main(path):
     readme = [
         ['Purpose', 'Harmonised evidence base for the fourth revision of JEIM-05-2026-0889, "Governing Data Flows in Servitised Manufacturing Systems".'],
         ['Access date', f'Sources read at their original addresses between 9 and {ACCESS[-2:]} December 2026 through a web retrieval tool; the archive artifacts could not be downloaded in this workspace, so every manifest item was sought at its original URL (sheet H).'],
-        ['Coder', 'Claude (Anthropic AI assistant) applied the codebook on the author\'s instruction. No human has checked the codes; no agreement statistic exists. A blind validation workbook (137 cells) and scoring script are supplied.'],
+        ['Coder', 'Claude (Anthropic AI assistant) applied the codebook on the author\'s instruction. No human has checked the codes; no agreement statistic exists. The 238 cells are 34 coding units on seven dimensions; 27 are outside scope or no flow, leaving 211. A blind validation workbook of 137 of these cells and a scoring script are supplied; the human coding has not yet been carried out.'],
         ['Evidence classes', 'A independently documented operation; B reported operational with identifiable participants; C real-data pilot or demonstration; D contractual authorisation or requirement; E technical specification; F ecosystem governance requirement; G proposed or planned; H inference requiring corroboration.'],
         ['Coding categories', 'Restrictive; Qualified; Silent; Permissive; Indeterminate; Outside scope; No flow. Silence is not coded as permission.'],
         ['Directions', 'IN: data from the customer\'s asset to the host and onwards, protecting the source. OUT: data from the data holder to the user and user-designated recipients, protecting the holder. ROLE: ecosystem rule binding whichever party provides or consumes.'],
@@ -89,7 +89,7 @@ def main(path):
         ['Separated attributes', 'Contractual restrictiveness (sheet D); allocation of rights (sheet D, COM and DER); technical enforcement capacity (sheet E); verification capacity (sheet D, VER and subcategories); implementation and compliance evidence (sheets B and Flow Register).'],
         ['Unit of analysis', 'Directional flow within an arrangement. Independence groups (sheet B) mark documents that are not independent observations.'],
         ['Reproduction', 'R4/master/master_analysis.py writes every count in the Analysis sheet; R4/code/directional_analysis.py reproduces the interim counts (22 of 57; 2 of 42; 19, 10 and 7).'],
-        ['Sheets', 'A Sources; B Arrangements; C Flows; D Coding; E Technical; F Cases; G History; H Exclusions; Analysis; Mechanism; Counts; Flow Register; Propositions. The blind human validation workbook is supplied separately in the reproducibility package.'],
+        ['Sheets', 'A Sources; B Arrangements; C Flows; D Coding; E Technical; F Cases; G History; H Exclusions; Analysis; Mechanism; Counts; Flow Register; Propositions; Corrections (verification purpose, flow-down, amendment authority, flow register transitions and change log). The blind human validation workbook is supplied separately in the reproducibility package.'],
     ]
     sheet(wb, 'Read Me', ['Item', 'Description'], readme, [22, 120], filt=False)
 
@@ -161,6 +161,22 @@ def main(path):
     sheet(wb, 'Counts', h, rows, [60, 10, 70], filt=False)
     sheet(wb, 'Flow Register', FR_HEADER, applications(), [10, 26, 18, 16, 10, 34, 26, 40, 14, 30, 30, 14, 22])
     sheet(wb, 'Propositions', PROP_HEADER, [list(p) for p in PROPOSITIONS], [10, 18, 40, 56, 48, 16, 30])
+
+    from master_corrections import (VERIFICATION_PURPOSE_HEADER, VERIFICATION_PURPOSE, FLOWDOWN_HEADER, FLOWDOWN,
+                                    AMENDMENT_HEADER, AMENDMENT, CHANGE_LOG)
+    ws = wb.create_sheet('Corrections')
+    r = block(ws, 1, 'Purpose of written verification rights (P2a)', VERIFICATION_PURPOSE_HEADER, VERIFICATION_PURPOSE)
+    r = block(ws, r, 'Onward-transfer and flow-down provisions: contractual, statutory or succession (P4a)', FLOWDOWN_HEADER, FLOWDOWN)
+    r = block(ws, r, 'Amendment authority (P4b)', AMENDMENT_HEADER, AMENDMENT)
+    tpath = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'outputs', 'master', 'flow-register-transitions.csv')
+    if os.path.exists(tpath):
+        with open(tpath, newline='', encoding='utf-8') as f:
+            tr = list(csv.reader(f))
+        r = block(ws, r, 'Flow register transitions from the previous version', tr[0], tr[1:])
+    block(ws, r, 'Database change log for the final corrections', ['Concern', 'Record', 'Change', 'Evidence'], CHANGE_LOG)
+    for j, w in enumerate([22, 22, 22, 44, 30, 30, 22, 22], 1):
+        ws.column_dimensions[get_column_letter(j)].width = w
+    ws.sheet_view.showGridLines = False
 
     for w in wb.worksheets:
         w.sheet_properties.tabColor = 'BFBFBF'

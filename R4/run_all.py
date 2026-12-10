@@ -24,7 +24,7 @@ EXPECTED = {
     'Arrangement level, silent cells excluded': (14, 5, 3),
     'Arrangement level excluding BAUER and idealworks': (31, 13, 12),
     'Document level, main scale': (38, 21, 18),
-    'Commission model terms (neutral template)': (3, 1, 2),
+    'Commission model terms (template implementing the Data Act)': (3, 1, 2),
 }
 EXPECTED_COUNTS = {
     'Unique sources examined (register rows, including new sources)': '62',
@@ -85,6 +85,13 @@ def main():
     flag = got == (22, 57, 2, 42)
     ok &= flag
     print('PASS' if flag else 'FAIL', 'interim restrictive cells', got)
+    out = subprocess.run([sys.executable, '-I', 'transitions.py'], cwd=MASTER, check=True, capture_output=True, text=True).stdout.strip()
+    flag = out == 'previous indeterminate 50; resolved 3; remaining 47; new records indeterminate 4; current indeterminate 51'
+    ok &= flag
+    print('PASS' if flag else 'FAIL', 'flow register transitions:', out)
+    flag = sum(1 for r in rows('flow-register-transitions.csv')[1:]) == 26
+    ok &= flag
+    print('PASS' if flag else 'FAIL', 'transition records 26 (5 changed, 21 new)')
     try:
         import openpyxl  # noqa: F401
         subprocess.run([sys.executable, '-I', 'build_workbook.py', os.path.join(ROOT, 'outputs', 'JEIM R4 Master Research Database (regenerated).xlsx')], cwd=MASTER, check=True)

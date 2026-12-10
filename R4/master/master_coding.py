@@ -226,3 +226,10 @@ for _k, _v in CODES2.items():
 SUB.update(SUB2)
 for (_doc, _d, _dim), _new, _why in CORRECTIONS:
     C[(_doc, _d)][_dim] = tuple(_new)
+
+# ---- final targeted corrections (E5)
+from master_corrections import JUSTIFICATION_FIXES, SUB_FIXES  # noqa: E402
+for (_doc, _d, _dim), _v in JUSTIFICATION_FIXES.items():
+    assert C[(_doc, _d)][_dim][0] == _v[0]
+    C[(_doc, _d)][_dim] = tuple(_v)
+SUB.update(SUB_FIXES)

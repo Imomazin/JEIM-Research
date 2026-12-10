@@ -64,7 +64,8 @@
   <text x="580" y="514" font-size="15" fill="#333">version prevails; restrictiveness kept apart</text>
   <text x="580" y="536" font-size="15" fill="#333">from technical capability, implementation</text>
   <text x="580" y="558" font-size="15" fill="#333">and compliance evidence</text>
-  <text x="580" y="596" font-size="15" fill="#444">One AI coder; blind human sample (137 cells)</text>
+  <text x="580" y="592" font-size="15" fill="#444">Single AI coder; 137 cells selected for</text>
+  <text x="580" y="612" font-size="15" fill="#444">human validation (not yet coded)</text>
 
   <!-- arrows to analyses -->
   <line x1="930" y1="170" x2="986" y2="150" stroke="#1a1a1a" stroke-width="2" marker-end="url(#ah)"/>

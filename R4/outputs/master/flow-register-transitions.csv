@@ -1,0 +1,27 @@
+Application,Requirement,Arrangement,Previous status (commit 9bb021d),Current status
+FR14,R1,BHS corrugator data licence,New record,Partially satisfied
+FR14,R2,BHS corrugator data licence,New record,Not applicable by agreement
+FR14,R3,BHS corrugator data licence,New record,Partially satisfied
+FR14,R4,BHS corrugator data licence,New record,Indeterminate
+FR14,R5,BHS corrugator data licence,New record,Partially satisfied
+FR14,R6,BHS corrugator data licence,New record,Not applicable by agreement
+FR14,R7,BHS corrugator data licence,New record,Partially satisfied
+FR15,R1,MAN vehicle data licence,New record,Partially satisfied
+FR15,R2,MAN vehicle data licence,New record,Not applicable by agreement
+FR15,R3,MAN vehicle data licence,New record,Partially satisfied
+FR15,R4,MAN vehicle data licence,New record,Indeterminate
+FR15,R5,MAN vehicle data licence,New record,Indeterminate
+FR15,R6,MAN vehicle data licence,New record,Not applicable by agreement
+FR15,R7,MAN vehicle data licence,New record,Satisfied in contractual design
+FR16,R1,Tedd Engineering (MPP) data agreement,New record,Partially satisfied
+FR16,R2,Tedd Engineering (MPP) data agreement,New record,Not applicable by agreement
+FR16,R3,Tedd Engineering (MPP) data agreement,New record,Partially satisfied
+FR16,R4,Tedd Engineering (MPP) data agreement,New record,Indeterminate
+FR16,R5,Tedd Engineering (MPP) data agreement,New record,Partially satisfied
+FR16,R6,Tedd Engineering (MPP) data agreement,New record,Not applicable by agreement
+FR16,R7,Tedd Engineering (MPP) data agreement,New record,Partially satisfied
+FR10,R1,Catena-X demand and capacity management,Satisfied in contractual design; supported by technical capability,Satisfied in contractual design
+FR11,R1,Catena-X battery pass (supplier to Henkel),Supported by technical capability,Satisfied in contractual design
+FR12,R1,Catena-X quality management (BMW fleet data to suppliers),Indeterminate,Satisfied in contractual design
+FR12,R3,Catena-X quality management (BMW fleet data to suppliers),Indeterminate,Satisfied in contractual design
+FR12,R5,Catena-X quality management (BMW fleet data to suppliers),Indeterminate,Partially satisfied

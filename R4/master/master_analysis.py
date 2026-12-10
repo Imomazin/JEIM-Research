@@ -86,7 +86,7 @@ def main():
     # 4. contractual documents only (exclude pre-contractual notices)
     notices = {d for d in DIRECTIONAL if SRC[d][3] in ('Pre-contractual notice', 'Data notice')}
     tmpl = ['S-MCT']
-    summary.append(['Commission model terms (neutral template)', 1, *paired(tmpl, MAIN)[0]])
+    summary.append(['Commission model terms (template implementing the Data Act)', 1, *paired(tmpl, MAIN)[0]])
     notice_only = [d for d in arr_docs if d in notices]
     summary.append(['Notices only, main scale', len(notice_only), *paired(notice_only, MAIN)[0]])
     # matched comparison: Kalmar notice against Kalmar annex for the same arrangement

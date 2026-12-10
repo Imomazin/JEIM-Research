@@ -14,7 +14,7 @@ old = json.load(open(sys.argv[1]))
 d = new(landscape=True)
 para(d, 'Supplementary Materials', bold=True)
 para(d, 'Governing Data Flows in Servitised Manufacturing Systems: Directional Asymmetry in Protection, Verification and Enforcement')
-para(d, 'Sections S1 to S14 document the codebook, sources, codes, technical enforcement patterns, cases, version comparisons, flow register applications, sensitivity analyses, exclusions, the proposition evidence matrix, the mechanism-discrimination matrix, the decomposition of verification and enforcement, document-type analysis, count reconciliation and the coding validation procedure. The master database workbook holds the same records with filters and the scripts that produce every count.')
+para(d, 'Sections S1 to S16 document the codebook, sources, codes, technical enforcement patterns, cases, version comparisons, flow register applications, sensitivity analyses, exclusions, the proposition evidence matrix, the mechanism-discrimination matrix, the decomposition of verification and enforcement, document-type analysis, count reconciliation and the coding validation procedure, the purpose of verification rights with flow-down and amendment provisions and flow register transitions. The master database workbook holds the same records with filters and the scripts that produce every count.')
 
 heading(d, 'S1. Codebook')
 para(d, 'Each document is coded once for each direction it governs. Inbound (IN): data generated at the customer\'s asset and received by the host, with onward transfers and derivatives; protects the source. Outbound (OUT): data made available by the data holder to the user or a third party at the user\'s request; protects the holder. Role-based (ROLE): ecosystem rules binding whichever party consumes.')
@@ -78,9 +78,9 @@ table(d, ['Document', 'Versions', 'Element', 'Earlier', 'Later', 'Change', 'Inte
 para(d, 'Komatsu terms served at two addresses carry the same version (v1, 9 September 2025) and were not compared. Demand and capacity management release 25.12 could not be retrieved, so no historical comparison of that kit was made.')
 
 heading(d, 'S7. Flow register applications')
-para(d, 'Seven source-protective requirements were assessed for each of thirteen arrangements. No practitioner evaluated the register; its evaluation here is limited to what the flow-level reading adds to organisation-level and relationship-level readings, reported in the manuscript for the Komatsu terms.')
+para(d, 'Seven source-protective requirements were assessed for each of sixteen arrangements (112 assessments). The status records contractual design; where technical capability also supports a requirement this is recorded separately (FR11 R1). No practitioner evaluated the register; its evaluation here is limited to what the flow-level reading adds to organisation-level and relationship-level readings, reported in the manuscript for the Komatsu terms.')
 table(d, ['Application', 'Arrangement', 'Req.', 'Status', 'Basis', 'Technical capability', 'Implementation evidence'],
-      [[a[0], a[1], a[4], a[6], a[7], a[9], a[10]] for a in applications()], [1.6, 4.0, 1.2, 4.2, 7.0, 4.4, 3.2])
+      [[a[0], a[1], a[4], a[6], a[7], a[9] + ('; ' + a[13] if len(a) > 13 and a[13] else ''), a[10]] for a in applications()], [1.6, 4.0, 1.2, 4.2, 7.0, 4.4, 3.2])
 
 heading(d, 'S8. Sensitivity analyses')
 def rd(n):
@@ -107,7 +107,7 @@ heading(d, 'S12. Decomposition of verification and enforcement')
 table(d, P2_HEADER, P2, [3.4, 2.0, 4.0, 4.0, 3.8, 4.2, 2.1, 2.1])
 
 heading(d, 'S13. Document type and the matched notice-contract comparison')
-para(d, 'Notices satisfy disclosure duties under Art. 3(2) and (3) of the Data Act and describe the data holder\'s purposes and retention periods; contracts allocate rights in both directions. Results are therefore reported by document type and the pooled count is descriptive only. Three corporate groups (BAUER, Dürr, idealworks) publish only notices, which is a selection effect. Two contracts (Volvo Trucks, Caterpillar) govern only the outbound direction.')
+para(d, 'Notices satisfy disclosure duties under Art. 3(2) and (3) of the Data Act: retention for connected products (Art. 3(2)(c)) and, for related services, the nature of the data, the purposes of use and termination arrangements (Art. 3(3)(a), (c) and (i)); contracts allocate rights in both directions. Results are therefore reported by document type and the pooled count is descriptive only. Three corporate groups (BAUER, Dürr, idealworks) publish only notices, which is a selection effect. Two contracts (Volvo Trucks, Caterpillar) govern only the outbound direction.')
 h, r = rd('matched-kalmar-notice-annex.csv')
 table(d, h, r, [3.0, 3.0, 5.0, 5.0, 4.0])
 
@@ -116,6 +116,18 @@ h, r = rd('counts.csv')
 table(d, h, r, [10.0, 2.4, 13.2])
 h, r = rd('consistency-checks.csv')
 table(d, h, r, [2.2, 1.8, 1.8, 2.4, 5.0, 7.4, 5.0])
+para(d, 'Coding: a single AI coder (Claude, Anthropic) applied the codebook. The 238 coded cells are 34 coding units on seven dimensions: fifteen manufacturer documents and the Commission template in two directions (32 units) and two Catena-X governance versions coded by role (2 units). Of the 238 cells, 20 are outside scope and 7 no flow, leaving 211 substantive cells (Silent 89, Qualified 54, Restrictive 43, Permissive 23, Indeterminate 2) from which the validation sample is drawn.')
 para(d, 'Validation: a blind workbook samples up to three cells per stratum of dimension, direction and document type plus every cell of the contradictory and boundary documents (137 cells, seed 20261210). Claude\'s codes sit on a hidden sheet. The script validation.py reports raw agreement, Cohen\'s kappa, linearly weighted kappa on the ordinal scale and Krippendorff\'s alpha once every item has a human code. No human coding has been carried out and no agreement statistic is reported.')
+from master_corrections import (VERIFICATION_PURPOSE_HEADER, VERIFICATION_PURPOSE, FLOWDOWN_HEADER, FLOWDOWN,
+                                AMENDMENT_HEADER, AMENDMENT)
+heading(d, 'S15. Verification purpose, flow-down and amendment authority')
+para(d, 'The six outbound verification rights counted in the manuscript are classified by purpose; the Commission template is shown separately and is not one of the thirteen outbound arrangements. Statutory provisions were read in Regulation (EU) 2023/2854: Art. 4(6) and 5(9) require measures to preserve trade secrets before disclosure but prescribe no audit; Art. 4(14) requires the data holder to bind third parties not to share data further; Art. 6(2)(c) and (d) restrict onward transfer by third parties.')
+table(d, VERIFICATION_PURPOSE_HEADER, [list(r) for r in VERIFICATION_PURPOSE], [2.4, 2.4, 2.6, 7.0, 3.4, 3.4, 3.0][:len(VERIFICATION_PURPOSE_HEADER)])
+table(d, FLOWDOWN_HEADER, [list(r) for r in FLOWDOWN], [2.4, 2.4, 2.8, 7.4, 4.4, 4.4])
+table(d, AMENDMENT_HEADER, [list(r) for r in AMENDMENT], [2.8, 2.8, 9.0, 4.4, 4.4])
+heading(d, 'S16. Flow register transitions from the previous version')
+para(d, 'Of 50 assessments indeterminate in the previous version, three were resolved and 47 remain; the three arrangements added in this version contribute 21 records, four of them indeterminate, giving 51.')
+h, r = rd('flow-register-transitions.csv')
+table(d, h, r, [2.0, 2.0, 7.0, 7.0, 7.0])
 d.save(sys.argv[2])
 print('saved')

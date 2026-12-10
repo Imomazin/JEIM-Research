@@ -114,3 +114,6 @@ TECH = [tuple(list(t[:6]) + ['Access still granted if no clearing house is speci
         for t in TECH]
 from master_expansion import FLOWS2  # noqa: E402
 FLOWS = FLOWS + FLOWS2
+
+from master_corrections import CASE_FIXES  # noqa: E402
+CASES = [CASE_FIXES.get(c[0], c) for c in CASES]
