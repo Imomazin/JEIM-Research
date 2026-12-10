@@ -1,0 +1,568 @@
+[
+  {
+    "id": 1,
+    "url": "https://catena-x.net/fileadmin/user_upload/Publikationen_und_WhitePaper_des_Vereins/CX_Operating_Modelv2.1_final.pdf",
+    "status": "failed",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "id": 2,
+    "url": "https://catena-x.net/success-stories/certified-production/",
+    "file": "2.html",
+    "bytes": 90295,
+    "sha256": "7018fdb01cde36e07e5df0b76a81058762dc68915ae94c8075df760e805babb3",
+    "content_type": "text/html",
+    "final_url": "https://catena-x.net/success-stories/certified-production/",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 3,
+    "url": "https://catena-x.net/success-stories/quality-management/",
+    "file": "3.html",
+    "bytes": 98772,
+    "sha256": "9eff7721671c09c3f7d5b1d6a9215c3dfcff04e1c56477ee3b835f36567582f8",
+    "content_type": "text/html",
+    "final_url": "https://catena-x.net/success-stories/quality-management/",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 4,
+    "url": "https://catena-x.net/wp-content/uploads/2025/04/CatenaX_CAF_Handbook_Eng_Release-Jupiter-1.pdf",
+    "file": "4.pdf",
+    "bytes": 6731397,
+    "sha256": "6e541cb08cbfcbc3bc8acba4fee9b769dd416a1eb13f7102c2b1c5886ddbf9a7",
+    "content_type": "application/pdf",
+    "final_url": "https://catena-x.net/wp-content/uploads/2025/04/CatenaX_CAF_Handbook_Eng_Release-Jupiter-1.pdf",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 5,
+    "url": "https://catena-x.net/wp-content/uploads/2025/04/OnboardingGuide_LargeEnterprises_V1.1.pdf",
+    "file": "5.pdf",
+    "bytes": 1659297,
+    "sha256": "a7f9a54a04fb50172510e913f3be3841aefe4a8785046101593dc6b75df7f7e6",
+    "content_type": "application/pdf",
+    "final_url": "https://catena-x.net/wp-content/uploads/2025/04/OnboardingGuide_LargeEnterprises_V1.1.pdf",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 6,
+    "url": "https://catenax-ev.github.io/assets/files/2025_09_DataExchangeGovernance-af1ce45a80cea1b10e539de280430d96.pdf",
+    "file": "6.pdf",
+    "bytes": 56166,
+    "sha256": "eac6c5d6162e20f62e6bd0d584f7086910c52fb2d2bac1f3245e34c8337034d6",
+    "content_type": "application/pdf",
+    "final_url": "https://catenax-ev.github.io/assets/files/2025_09_DataExchangeGovernance-af1ce45a80cea1b10e539de280430d96.pdf",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 7,
+    "url": "https://catenax-ev.github.io/docs/Io/standards/CX-0123-QualityUseCaseStandard",
+    "file": "7.html",
+    "bytes": 236449,
+    "sha256": "33bbbe3bbde17abd9833ef96b348d44b306f52e11a19723c91b4ac899c0deb3b",
+    "content_type": "text/html",
+    "final_url": "https://catenax-ev.github.io/docs/Io/standards/CX-0123-QualityUseCaseStandard",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 8,
+    "url": "https://catenax-ev.github.io/docs/Titan/standards/CX-0131-CircularityCore",
+    "file": "8.html",
+    "bytes": 172924,
+    "sha256": "6ed4a7350e7e77d40b1df6a8f425ad91b363214b67fb3a38ec61fc16d840af3b",
+    "content_type": "text/html",
+    "final_url": "https://catenax-ev.github.io/docs/Titan/standards/CX-0131-CircularityCore",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 9,
+    "url": "https://catenax-ev.github.io/docs/Titan/standards/CX-0136-UseCasePCF",
+    "file": "9.html",
+    "bytes": 191092,
+    "sha256": "e269fc5aa7bc5a4161f3ccb49a5a774b31767e246f199b0d879fd305a4330c86",
+    "content_type": "text/html",
+    "final_url": "https://catenax-ev.github.io/docs/Titan/standards/CX-0136-UseCasePCF",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 10,
+    "url": "https://catenax-ev.github.io/docs/next/regulatory-framework/governance-framework",
+    "file": "10.html",
+    "bytes": 27840,
+    "sha256": "c6b2c47ae9638160c7dde780caa1c89c6058adefab68ce699d4847ffb5036a40",
+    "content_type": "text/html",
+    "final_url": "https://catenax-ev.github.io/docs/next/regulatory-framework/governance-framework",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 11,
+    "url": "https://catenax-ev.github.io/docs/regulatory-framework/10000ft/data-exchange-contracts",
+    "file": "11.html",
+    "bytes": 39142,
+    "sha256": "8d5c0997f35ce29146593ce80401cbf61818a31361b7322757921e3f96f540f0",
+    "content_type": "text/html",
+    "final_url": "https://catenax-ev.github.io/docs/regulatory-framework/10000ft/data-exchange-contracts",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 12,
+    "url": "https://catenax-ev.github.io/docs/standards/CX-0152-PolicyConstrainsForDataExchange",
+    "file": "12.html",
+    "bytes": 81433,
+    "sha256": "84096a6fb0056586b9197bab404099e676d54755ca3ecc52464572e20e67a9e0",
+    "content_type": "text/html",
+    "final_url": "https://catenax-ev.github.io/docs/standards/CX-0152-PolicyConstrainsForDataExchange",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 13,
+    "url": "https://catenax-ev.github.io/docs/standards/CX-0163-SpecialCharacteristics",
+    "file": "13.html",
+    "bytes": 152260,
+    "sha256": "80f7f23e3e29b71641768466bb17bc7fb71c49ff00a776ba245e5b9d44a04240",
+    "content_type": "text/html",
+    "final_url": "https://catenax-ev.github.io/docs/standards/CX-0163-SpecialCharacteristics",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 14,
+    "url": "https://digital.cat.com/node/824",
+    "file": "14.html",
+    "bytes": 37209,
+    "sha256": "0f708b074bf498a5709960fb89741296084adbe53198b6fa9d5b31608ee75825",
+    "content_type": "text/html",
+    "final_url": "https://digital.cat.com/node/824",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 15,
+    "url": "https://digitalfactoryalliance.eu/use_cases/machine-tool-usage-data-for-informed-decisions/",
+    "file": "15.html",
+    "bytes": 586028,
+    "sha256": "8882e31943a18f28c44b574a9159253af55feeb3be133153a493c45c05b76414",
+    "content_type": "text/html",
+    "final_url": "https://digitalfactoryalliance.eu/use_cases/machine-tool-usage-data-for-informed-decisions/",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 16,
+    "url": "https://dih.telekom.com/en/from-supplier-onboarding-to-global-scale-advancing-trusted-dataspaces-in-asia",
+    "file": "16.html",
+    "bytes": 609007,
+    "sha256": "3a9a6b865843d35687a4e97f7c3bf36dd03c794d405fee4013ba0718a74a913e",
+    "content_type": "text/html",
+    "final_url": "https://dih.telekom.com/en/from-supplier-onboarding-to-global-scale-advancing-trusted-dataspaces-in-asia",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 17,
+    "url": "https://eclipse-tractusx.github.io/assets/files/modular-production-onboarding-3ddc66496450186c71b223cb6b06133f.pdf",
+    "file": "17.pdf",
+    "bytes": 715048,
+    "sha256": "6945e8b963ccb62aa1bfd6868f2711f618ad0b72e8eda52a4710922ca14a47d7",
+    "content_type": "application/pdf",
+    "final_url": "https://eclipse-tractusx.github.io/assets/files/modular-production-onboarding-3ddc66496450186c71b223cb6b06133f.pdf",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 18,
+    "url": "https://eclipse-tractusx.github.io/docs-kits/25.12/kits/demand-and-capacity-management-kit/adoption-view/overview/",
+    "status": "failed",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "id": 19,
+    "url": "https://eclipse-tractusx.github.io/docs-kits/26.03/kits/demand-and-capacity-management-kit/adoption-view/overview/",
+    "file": "19.html",
+    "bytes": 87960,
+    "sha256": "3e64966e47c83693e318f2ec629715c70882d896b57b4a8cbae4fc6f577b83b6",
+    "content_type": "text/html",
+    "final_url": "https://eclipse-tractusx.github.io/docs-kits/26.03/kits/demand-and-capacity-management-kit/adoption-view/overview/",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 20,
+    "url": "https://eclipse-tractusx.github.io/docs-kits/26.09/kits/demand-and-capacity-management-kit/adoption-view/use-case/business-process/",
+    "file": "20.html",
+    "bytes": 113663,
+    "sha256": "f454ec5b3fecb5854f6b0611b027e8d6ba70d10adb05736e708574e7e49d322f",
+    "content_type": "text/html",
+    "final_url": "https://eclipse-tractusx.github.io/docs-kits/26.09/kits/demand-and-capacity-management-kit/adoption-view/use-case/business-process/",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 21,
+    "url": "https://eclipse-tractusx.github.io/docs-kits/kits/product-carbon-footprint-exchange-kit/adoption-view/",
+    "file": "21.html",
+    "bytes": 226413,
+    "sha256": "a835cb9e9988c36d350ef2f570a3734895d28553609986ff2f55abcd82afd03d",
+    "content_type": "text/html",
+    "final_url": "https://eclipse-tractusx.github.io/docs-kits/kits/product-carbon-footprint-exchange-kit/adoption-view/",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 22,
+    "url": "https://eclipse-tractusx.github.io/docs-kits/next/kits/material-accounting-kit/development-view/",
+    "file": "22.html",
+    "bytes": 81558,
+    "sha256": "95ecd0b71c088158100dc148233dc754b850d038f0f1a2059369556b23851bd2",
+    "content_type": "text/html",
+    "final_url": "https://eclipse-tractusx.github.io/docs-kits/next/kits/material-accounting-kit/development-view/",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 23,
+    "url": "https://eclipse-tractusx.github.io/documentation/kit-master-data-overview/",
+    "file": "23.html",
+    "bytes": 2571439,
+    "sha256": "d9ef040a722b2aba21819345e00408efd861101e6d3c317c69130ada2981f454",
+    "content_type": "text/html",
+    "final_url": "https://eclipse-tractusx.github.io/documentation/kit-master-data-overview/",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 24,
+    "url": "https://factory-x.org/wp-content/uploads/Factory-X_Demonstrator-Booklet.pdf",
+    "file": "24.pdf",
+    "bytes": 3196598,
+    "sha256": "b00fea5f39377eafbc6bec29ec9701f08ea3755f99b06e0c1eac76c395fd48fa",
+    "content_type": "application/pdf",
+    "final_url": "https://factory-x.org/wp-content/uploads/Factory-X_Demonstrator-Booklet.pdf",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 25,
+    "url": "https://flex.com/resources/flex-pilots-catena-x-based-data-exchange-for-global-automakers",
+    "file": "25.html",
+    "bytes": 305723,
+    "sha256": "86474be62ca7355366d233c37d958f13869e2150e6d46d2315c9ea10da4aefa2",
+    "content_type": "text/html",
+    "final_url": "https://flex.com/resources/flex-pilots-catena-x-based-data-exchange-for-global-automakers",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 26,
+    "url": "https://github.com/catenax-eV/catenax-ev.github.io/blob/main/docs/standards/CX-0135-CompanyCertificateManagement/CX-0135-CompanyCertificateManagement.md",
+    "file": "26.html",
+    "bytes": 638861,
+    "sha256": "5cb5bcf8b2f88981843249ecbd8afd278fba4dbe81878444ca08aad2b6152062",
+    "content_type": "text/html",
+    "final_url": "https://github.com/catenax-eV/catenax-ev.github.io/blob/main/docs/standards/CX-0135-CompanyCertificateManagement/CX-0135-CompanyCertificateManagement.md",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 27,
+    "url": "https://international-data-spaces-association.github.io/DataspaceConnector/Documentation/v5/UsageControl",
+    "file": "27.html",
+    "bytes": 78892,
+    "sha256": "e52145a593913e5a38b92f4c36d2b97ffe81f021253a8bd870230fd4fc14add9",
+    "content_type": "text/html",
+    "final_url": "https://international-data-spaces-association.github.io/DataspaceConnector/Documentation/v5/UsageControl",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 28,
+    "url": "https://international-data-spaces-association.github.io/DataspaceConnector/Documentation/v6/UsageControl",
+    "file": "28.html",
+    "bytes": 104771,
+    "sha256": "81e84ac4254f5612b84f9eab04a6459d4a327d19b7059d7130a0c03c9baae73a",
+    "content_type": "text/html",
+    "final_url": "https://international-data-spaces-association.github.io/DataspaceConnector/Documentation/v6/UsageControl",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 29,
+    "url": "https://internationaldataspaces.org/usecases/smart-connected-supplier-network/",
+    "file": "29.html",
+    "bytes": 293125,
+    "sha256": "53fc53522ff3d5ceb882f11a21707f4153d466cd9af4cf0247217e9d7056caa7",
+    "content_type": "text/html",
+    "final_url": "https://internationaldataspaces.org/usecases/smart-connected-supplier-network/",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 30,
+    "url": "https://internationaldataspaces.org/wp-content/uploads/dlm_uploads/IDSA-Position-Paper-Usage-Control-in-the-IDS-V3..pdf",
+    "file": "30.pdf",
+    "bytes": 5978160,
+    "sha256": "7619c7a4373fa8bfd078837411208af1cfe04c88b04f725b9dcea6def16bc5c4",
+    "content_type": "application/pdf",
+    "final_url": "https://internationaldataspaces.org/wp-content/uploads/dlm_uploads/IDSA-Position-Paper-Usage-Control-in-the-IDS-V3..pdf",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 31,
+    "url": "https://kb.internationaldataspaces.org/external/rulebook/",
+    "file": "31.html",
+    "bytes": 39050,
+    "sha256": "6bf30bd82c79cf5cac7e20840adce3a45d5900c36c222aa4fe38f6d05d6b4f15",
+    "content_type": "text/html",
+    "final_url": "https://kb.internationaldataspaces.org/external/rulebook/",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 32,
+    "url": "https://kb.internationaldataspaces.org/external/rulebook/105_Policies/",
+    "file": "32.html",
+    "bytes": 48912,
+    "sha256": "06fb6050cd8521e27d0d6706b279ca74f5efe257104d296864717db99ffeedbc",
+    "content_type": "text/html",
+    "final_url": "https://kb.internationaldataspaces.org/external/rulebook/105_Policies/",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 33,
+    "url": "https://library.e.abb.com/public/34491ab2e45a4161b3b426bdc379016f/EN_A_EU%20Data%20Act%20Information%20Notice%20on%20Digital%20Powertrain%20monitoring.pdf",
+    "file": "33.pdf",
+    "bytes": 595383,
+    "sha256": "dce3d6edd377ffa109e31673c4f194cd0445820f6db43d855613213f907437e4",
+    "content_type": "application/pdf",
+    "final_url": "https://library.e.abb.com/public/34491ab2e45a4161b3b426bdc379016f/EN_A_EU%20Data%20Act%20Information%20Notice%20on%20Digital%20Powertrain%20monitoring.pdf",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 34,
+    "url": "https://library.e.abb.com/public/79decfe13e014562a6cb8423792cd9f9/7PAA021750_en_A_EU%20DATA%20ACT%20-%20Information%20Notice%20for%20Related%20Services%2C%20My%20Control%20System.pdf",
+    "file": "34.pdf",
+    "bytes": 118946,
+    "sha256": "e63fec5d2da954dacd73903ccd3a41ae53efdee4bb74c8a8677bf7fcf37a4197",
+    "content_type": "application/pdf",
+    "final_url": "https://library.e.abb.com/public/79decfe13e014562a6cb8423792cd9f9/7PAA021750_en_A_EU%20DATA%20ACT%20-%20Information%20Notice%20for%20Related%20Services%2C%20My%20Control%20System.pdf",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 35,
+    "url": "https://library.e.abb.com/public/b4f3ed5be52b450b8ca7908b3757f21e/9AKK108471A5039_en_B_Data%20Act%20DataAccessClause.pdf",
+    "file": "35.pdf",
+    "bytes": 39837,
+    "sha256": "82592826ad67089f36fa9861e9dd2d478dc8ac7842ef6dee51323474f4b8d825",
+    "content_type": "application/pdf",
+    "final_url": "https://library.e.abb.com/public/b4f3ed5be52b450b8ca7908b3757f21e/9AKK108471A5039_en_B_Data%20Act%20DataAccessClause.pdf",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 36,
+    "url": "https://manufacturingdataspace-csa.eu/wp-content/uploads/2025/02/DATA-SPACE-4.0-D3.2-Business-Model-BM-navigator-and-data-space-4.0-maturity-assessment-model.pdf",
+    "file": "36.pdf",
+    "bytes": 4872935,
+    "sha256": "1c86237d967df580c28af578d2d20f95daecb6e2be893d2a6410ce726ecf6962",
+    "content_type": "application/pdf",
+    "final_url": "https://manufacturingdataspace-csa.eu/wp-content/uploads/2025/02/DATA-SPACE-4.0-D3.2-Business-Model-BM-navigator-and-data-space-4.0-maturity-assessment-model.pdf",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 37,
+    "url": "https://new.kalmarglobal.com/legal-notice/eu-data-act/",
+    "status": "failed",
+    "error": "<urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "id": 38,
+    "url": "https://newsroom.bmwgroup.com/apac/bmw-group-enters-next-phase-with-catena-x-carbon-measurements-from-raw-material-through-to-end-product-modelled-in-a-data-chain-for-the-first-time-en",
+    "file": "38.html",
+    "bytes": 59175,
+    "sha256": "6569073217352f11fe130b1b050232a7225f00bf1ad98d3ebf948c41bcbb1c64",
+    "content_type": "text/html",
+    "final_url": "https://newsroom.bmwgroup.com/apac/bmw-group-enters-next-phase-with-catena-x-carbon-measurements-from-raw-material-through-to-end-product-modelled-in-a-data-chain-for-the-first-time-en",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 39,
+    "url": "https://newsroom.bmwgroup.com/global/bmw-group-enters-next-phase-with-catena-x-carbon-measurements-from-raw-material-through-to-end-product-modelled-in-a-data-chain-for-the-first-time",
+    "file": "39.html",
+    "bytes": 57820,
+    "sha256": "8218e01c48ca588f272b28b2bc452bb49e575a4a9ceff9a46ad430e8b789a8ba",
+    "content_type": "text/html",
+    "final_url": "https://newsroom.bmwgroup.com/global/bmw-group-enters-next-phase-with-catena-x-carbon-measurements-from-raw-material-through-to-end-product-modelled-in-a-data-chain-for-the-first-time",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 40,
+    "url": "https://portal.sandvik/en/about-the-portal/terms-and-conditions-of-use/general-terms-and-conditions-for-digital-services/",
+    "file": "40.html",
+    "bytes": 120047,
+    "sha256": "c0e51c22a9eefbcd093d68518e955d1592b7e97316cab75286a517a9b9f658f8",
+    "content_type": "text/html",
+    "final_url": "https://portal.sandvik/en/about-the-portal/terms-and-conditions-of-use/general-terms-and-conditions-for-digital-services/",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 41,
+    "url": "https://protected-files.catena-x.net/240607_Catena-X_Data_Exchange_Governance_v1.0.pdf",
+    "file": "41.pdf",
+    "bytes": 61486,
+    "sha256": "17742b48b793429fe031f62b6a1f0756a15b4adcea0e83efbb8d89f1ab916e24",
+    "content_type": "application/pdf",
+    "final_url": "https://protected-files.catena-x.net/240607_Catena-X_Data_Exchange_Governance_v1.0.pdf",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 42,
+    "url": "https://think-it.io/case-study/BMW-data-sharing",
+    "file": "42.html",
+    "bytes": 95047,
+    "sha256": "430d454c9b7e039ff8864ec2f10bdad5bbfc86012a33e399387637b789548892",
+    "content_type": "text/html",
+    "final_url": "https://think-it.io/case-study/BMW-data-sharing",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 43,
+    "url": "https://userguide.cofinity-x.com/en/articles/867245-supplier-guide-battery-pass-data-sharing-with-henkel",
+    "file": "43.html",
+    "bytes": 731621,
+    "sha256": "f3c708adec400aae3cf75a5a713c514cc61c5e26e0ad577dc107bd96d9984fd5",
+    "content_type": "text/html",
+    "final_url": "https://userguide.cofinity-x.com/en/articles/867245-supplier-guide-battery-pass-data-sharing-with-henkel",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 44,
+    "url": "https://www.bmwgroup.com/en/news/general/2025/catena-x-connects-digital-supply-chains.html",
+    "status": "failed",
+    "error": "The read operation timed out"
+  },
+  {
+    "id": 45,
+    "url": "https://www.bundeswirtschaftsministerium.de/Redaktion/EN/Downloads/M-O/manufacturing-x-program.pdf?__blob=publicationFile",
+    "file": "45.pdf",
+    "bytes": 6904430,
+    "sha256": "7936d97af6d325e316446b69c1144367acb3978f534f5881becf7c15ce4aecd3",
+    "content_type": "application/pdf",
+    "final_url": "https://www.bundeswirtschaftsministerium.de/Redaktion/EN/Downloads/M-O/manufacturing-x-program.pdf?__blob=publicationFile",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 46,
+    "url": "https://www.cofinity-x.com/use-case-explorer",
+    "file": "46.html",
+    "bytes": 92999,
+    "sha256": "675e580620116592d6ccf4cd5652942cf51afea686dc7a16ea9c1863a19df7b7",
+    "content_type": "text/html",
+    "final_url": "https://www.cofinity-x.com/use-case-explorer",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 47,
+    "url": "https://www.deere.com/en-us/privacy-data/data-services/",
+    "file": "47.html",
+    "bytes": 181548,
+    "sha256": "e0b35a7771c109f55c3e0729d31a0f818fab70bbb3a1cc16949ca2cd686c1fb2",
+    "content_type": "text/html",
+    "final_url": "https://www.deere.com/en-us/privacy-data/data-services/",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 48,
+    "url": "https://www.deere.com/en-us/privacy-data/privacy-updates",
+    "file": "48.html",
+    "bytes": 142146,
+    "sha256": "12ae02a5d87c1fa2ee9222ef82ac38e3a5139cac851d80bb395e0b4b6d3389c3",
+    "content_type": "text/html",
+    "final_url": "https://www.deere.com/en-us/privacy-data/privacy-updates",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 49,
+    "url": "https://www.deere.eu/en-eu/privacy-data/data-services",
+    "file": "49.html",
+    "bytes": 93349,
+    "sha256": "0f82d1144a89c6c9878b0008395382887ca7b88c3b3ac13459e51aa7f5e4ec06",
+    "content_type": "text/html",
+    "final_url": "https://www.deere.eu/en-eu/privacy-data/data-services",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 50,
+    "url": "https://www.komatsu.eu/-/media/projects/komatsu/komtrax-legal-documents/250909-telematics-terms-v1.ashx?hash=E5D1505E2783800AD0CA9ABD58A5A10C&rev=a8b1d949e8ec4fc2bd48ca3152e30a8e",
+    "file": "50.pdf",
+    "bytes": 224176,
+    "sha256": "b8819a7abaf57d55a3afd912cd9d2023d4905d4007cd0a06b33c5823903e39ea",
+    "content_type": "application/pdf",
+    "final_url": "https://www.komatsu.eu/-/media/projects/komatsu/komtrax-legal-documents/250909-telematics-terms-v1.ashx?hash=E5D1505E2783800AD0CA9ABD58A5A10C&rev=a8b1d949e8ec4fc2bd48ca3152e30a8e",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 51,
+    "url": "https://www.komatsu.eu/-/media/projects/komatsu/komtrax-legal-documents/telematics-terms-and-conditions.ashx",
+    "file": "51.pdf",
+    "bytes": 262936,
+    "sha256": "2e954b6b2da6ca5a6a19b39d35b50f8c4b2def1bbd4e838cdd7377aaad9decf2",
+    "content_type": "application/pdf",
+    "final_url": "https://www.komatsu.eu/-/media/projects/komatsu/komtrax-legal-documents/telematics-terms-and-conditions.ashx",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 52,
+    "url": "https://www.mdpi.com/1424-8220/18/7/2226",
+    "file": "52.html",
+    "bytes": 441847,
+    "sha256": "f8c88b5295fe1ab4741aecaece557dc873f7846c6ccf2bb57c85fa6881fa7277",
+    "content_type": "text/html",
+    "final_url": "https://www.mdpi.com/1424-8220/18/7/2226",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 53,
+    "url": "https://www.oecd.org/en/data/datasets/inter-country-input-output-tables.html",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": 54,
+    "url": "https://www.siemens-advanta.com/cases/bmw-catena-x-transformation",
+    "file": "54.html",
+    "bytes": 145838,
+    "sha256": "9f950153c6609bc847a510c700dc5ed6e55b479ff7594b2352886aa2cf40839a",
+    "content_type": "text/html",
+    "final_url": "https://www.siemens-advanta.com/cases/bmw-catena-x-transformation",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 55,
+    "url": "https://www.sitra.fi/en/publications/digital-product-passports/",
+    "file": "55.html",
+    "bytes": 1351436,
+    "sha256": "8ff2ee6543c0338d546bdb6a135b29e0ac6bde1c6e2bfe4b27710752fd3e3c55",
+    "content_type": "text/html",
+    "final_url": "https://www.sitra.fi/en/publications/digital-product-passports/",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 56,
+    "url": "https://www.volvoce.com/-/media/volvoce/global-site/about-us/data-act/volvo-ce-data-sharing-agreement_english.pdf?v=GuB4Pw",
+    "status": "failed",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "id": 57,
+    "url": "https://www.volvotrucks.com/content/dam/volvo-trucks/markets/global/data-act/volvo-trucks-data-sharing-agreement-2025-english.pdf",
+    "file": "57.pdf",
+    "bytes": 164347,
+    "sha256": "3b099c60cdb33cbb95d3500dc54ce509e4617ef2e5902dd5784dd0c277ed4747",
+    "content_type": "application/pdf",
+    "final_url": "https://www.volvotrucks.com/content/dam/volvo-trucks/markets/global/data-act/volvo-trucks-data-sharing-agreement-2025-english.pdf",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 58,
+    "url": "https://www.wirtgen-group.com/en-us/legal/privacy-policy/",
+    "file": "58.html",
+    "bytes": 341378,
+    "sha256": "63cf8dcfb94a5233a9fcf884eb5bd9e905e5c2d818896169428590174602b3b6",
+    "content_type": "text/html",
+    "final_url": "https://www.wirtgen-group.com/en-us/legal/privacy-policy/",
+    "status": "downloaded_unreviewed"
+  },
+  {
+    "id": 59,
+    "url": "https://www.wirtgen-group.com/en-us/parts-and-service/connected-support/faq-john-deere-operations-center-tm/",
+    "file": "59.html",
+    "bytes": 80324,
+    "sha256": "bc8de1236655df5eebbf695b2ede795f922ef8267d657a8293e841a41273bf9f",
+    "content_type": "text/html",
+    "final_url": "https://www.wirtgen-group.com/en-us/parts-and-service/connected-support/faq-john-deere-operations-center-tm/",
+    "status": "downloaded_unreviewed"
+  }
+]
