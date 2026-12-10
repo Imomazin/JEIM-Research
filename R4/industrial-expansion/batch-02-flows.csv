@@ -1,0 +1,8 @@
+source_id,sender,recipient,data,evidence_type
+DCMprocess,customer,supplier,weekly material demand,specified
+DCMprocess,supplier,customer,weekly capacity group,specified
+DCMprocess,customer,supplier,revised demand,specified
+DCMprocess,supplier,customer,revised capacity,specified
+PCF,tier n consumer,tier n+1 supplier,component carbon footprint request,specified
+FX,factory operator,supplier,quality investigation notification,virtual demonstrator
+FX,supplier,factory operator,component traceability and quality response,virtual demonstrator
