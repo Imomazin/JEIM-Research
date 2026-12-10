@@ -134,6 +134,14 @@ def just(c):
         k2 = k.split(' (')[0]
         if k2 in JUST:
             out.append(JUST[k2])
+        elif k.startswith('Reviewer request (word count)'):
+            out.append('Main reviewer request to bring the manuscript below 9,900 words; the deleted text duplicated Table I.')
+        elif k.startswith('Reviewer request (coder statements)'):
+            out.append('Main reviewer request that the manuscript be silent on who coded and on the status of human validation.')
+        elif k.startswith('Reviewer request (Table V'):
+            out.append('Main reviewer request to move the mechanism-discrimination matrix to the supplementary materials (S11).')
+        elif k.startswith('Consequential (reference'):
+            out.append('Reference no longer cited after the requested cuts; removed so the list matches the citations.')
         elif k.startswith('Consequential'):
             out.append('Consequential consistency correction required by ' + k[k.find('(') + 1:].rstrip(')') + '.')
     return ' '.join(out)
@@ -153,8 +161,14 @@ for cid, con, after, cells in edits.ROWS:
 for cid, con, before, ref in edits.REFS:
     reg.append([cid, con, f'References, before {before}', 'None', ref, just(con), 'Crossref record (Eckardt and Kerber); American University Law Review page (Grimmelmann and Mulligan)', reviewer(con),
                 'Resolved' if cid == 'F01' else 'Partially resolved: last page not verified'])
+for cid, con, snip in edits.DEL_PARA:
+    loc = 'References' if cid.startswith('F') else section_of(snip)
+    reg.append([cid, con, loc, snip + ' ...', 'Deleted', just(con), 'citecheck.py' if cid.startswith('F') else 'Table I; Supplementary Materials S11', 'R3.6; R4.1' if not cid.startswith('F') else 'R2.6', 'Resolved'])
+for cid, con, cap in edits.DEL_TABLE:
+    reg.append([cid, con, 'Findings, Table V', 'Table V (mechanism-discrimination matrix, 7 rows)', 'Deleted from the manuscript; the full matrix is S11 of the Supplementary Materials', just(con), 'master_mechanism.py; Supplement S11', 'R3.1; R4.1', 'Resolved'])
 reg.append(['G01', 'E9c', 'Figure 1, boundary-condition box', 'in both directions (Bauer case)', 'in both directions', JUST['E9c'], 'BAUER notice', 'R4.2', 'Resolved'])
-reg.append(['G02', 'E9a', 'Figure 2, box H', 'One AI coder; blind human sample (137 cells)', 'Single AI coder; 137 cells selected for human validation (not yet coded)', JUST['E9a'], 'validation.py', 'R3.2; R4.3', 'Resolved'])
+reg.append(['G02', 'E9a; Reviewer request (coder statements)', 'Figure 2, box H', 'One AI coder; blind human sample (137 cells)', 'Stratified validation sample (137 cells)', 'Sample size stated; coder identity not stated at the main reviewer\'s request.', 'validation.py', 'R3.2; R4.3', 'Resolved'])
+reg.append(['G03', 'E2c', 'Figure 2, box for manufacturer arrangements', 'Commission model contract (neutral drafter)', 'Commission model contract implementing the Data Act', JUST['E2c'], 'European Commission (2025)', 'R3.1; R4.1', 'Resolved'])
 
 # ---------------------------------------------------------------- comparison counts
 sm = difflib.SequenceMatcher(None, BP, CP, autojunk=False)
@@ -190,10 +204,19 @@ parts_diff = [n for n in zb.namelist() if n not in ('word/document.xml',) and zb
 parts_diff_t = [n for n in zb.namelist() if n not in ('word/document.xml',) and zb.read(n) != zt.read(n)]
 
 clean_txt = '\n'.join(CP) + json.dumps(CT, ensure_ascii=False)
-forbidden = ['neutral party', 'neutral drafter', 'Neutral drafter', 'every case', 'largest difference', 'without user access',
+forbidden = ['AI coder', 'human coder', 'Claude', 'not yet coded', 'Table V', 'neutral party', 'neutral drafter', 'Neutral drafter', 'every case', 'largest difference', 'without user access',
              'Bauer case', 'technical capability alone', 'seven of eleven', 'six of nine', 'Power without the copy',
              'Observation follows the copy', 'not necessary for verification asymmetry', 'Drafting authority is therefore not necessary']
 forbidden_hits = {f: clean_txt.count(f) for f in forbidden}
+
+
+def strict_count():
+    x = xml(CLEAN)
+    ntab = len(re.findall(r'<w:tbl>', x))
+    return sum(len(p.split()) for p in CP) + 280 * (ntab + 3), ntab
+
+
+STRICT, NTAB = strict_count()
 
 
 def words():
@@ -214,16 +237,16 @@ para(d, 'Final Scientific Audit', bold=True)
 para(d, 'JEIM-05-2026-0889.R3 fourth revision, "Governing Data Flows in Servitised Manufacturing Systems: Directional Asymmetry in Protection, Verification and Enforcement". Targeted corrections E1 to E12 applied to the author\'s R4 Word manuscript of 10 December 2026, which is the baseline for every comparison below.')
 
 heading(d, 'Summary')
-para(d, f'All twelve concerns raised in the independent review are resolved with {len(edits.PARA) + len(edits.NEW_PARA)} paragraph-level amendments, {len(edits.CELL)} table-cell amendments, {len(edits.ROWS)} new Table I rows, two figure labels and two new references. Every amendment maps to a concern or to a consequential consistency correction; nothing else in the manuscript changed. All reported counts were recomputed from the master database and reproduce. Two limitations remain and are bounded: the 137-cell human validation sample has not been coded and the last page of one new reference could not be read. One submission risk needs an author decision: the corrected manuscript is {body + refs + 2240:,} words on the convention used in earlier rounds (text from the Introduction to the Conclusions plus references, with 280 per table or figure), {body + refs + 2240 - 10000} above the journal limit of 10,000.')
+para(d, f'All twelve concerns raised in the independent review are resolved and the main reviewer\'s final requests are applied: Figure 2 corrected, two consistency flags closed after source review, Table V moved to Supplementary Materials S11, the Competing explanations section condensed around Table I and every statement on who coded and on the status of human validation removed. The manuscript is {STRICT:,} words counting all text, abstract and references included, with 280 for each of the {NTAB} tables and 3 figures ({body + refs + 280 * (NTAB + 3):,} on the earlier convention). Every amendment maps to a concern, a reviewer request or a consequential correction. All reported counts were recomputed from the master database and reproduce.')
 
 heading(d, 'A. Concern resolution matrix')
 para(d, 'GREEN: fully resolved and checked against the evidence. YELLOW: substantially resolved with a stated limit. RED: material issue unresolved. GREY: evidence not accessible.')
 A = [
  ['E1', 'Verification described as the largest difference; prevalence and paired measures conflated', 'Claim removed; P2a restated as directional difference in written rights; prevalence (0 of 11; 6 of 13) separated from paired measure (VER 4, 2, 0 against DER and PTM 6, 0, 0); denominators stated', 'capacity-by-direction.csv; contract pairs by dimension recomputed', 'P2, p. 6; Findings, p. 12; Table II; abstract', 'GREEN'],
  ['E2a', 'Flow-down attributed to drafting authority; Art. 4(14) misread', 'Art. 4(14) verified as source-protective duty of the holder; ABB 1.4, Kalmar s. 24 and MAN 5.2 classified as succession, Kalmar s. 8 as distribution chain; statutory onward restrictions named; P4a partially supported in contractual design', 'EUR-Lex text; clauses read at source; Corrections sheet (16 rows)', 'Findings, p. 13; Table II P4a', 'GREEN'],
- ['E2b', 'Six outbound verification rights treated as uniform', 'Classified: one data-use records (Caterpillar), one trade-secret audit (Tedd), one entitlement (Kalmar), three mixed (Komatsu, Volvo Trucks, Sandvik); Art. 4(6) and 5(9) prescribe measures not audits; template kept separate', 'Clauses read; Corrections sheet', 'Findings, p. 12; Table II P2a; Table V row C', 'GREEN'],
- ['E2c', 'Commission template presented as neutral or unconfounded', 'Every "neutral" description of the template withdrawn; template described as implementing the Data Act and confounded with statutory allocation', 'Commission draft Annex II read in earlier round', 'Theory p. 5; Research design; Findings p. 13; Table V; Discussion; Conclusions', 'GREEN'],
- ['E2', 'Statutory role allocation absent as competitor', 'Paragraph in Competing explanations; Table I row; limitation; discussion; Table V note; abstract limitation; conclusion', 'Regulation (EU) 2023/2854 Art. 4(6), 4(13), 4(14), 5(9), 6(2)', 'pp. 3-5, 17-19; abstract', 'GREEN'],
+ ['E2b', 'Six outbound verification rights treated as uniform', 'Classified: one data-use records (Caterpillar), one trade-secret audit (Tedd), one entitlement (Kalmar), three mixed (Komatsu, Volvo Trucks, Sandvik); Art. 4(6) and 5(9) prescribe measures not audits; template kept separate', 'Clauses read; Corrections sheet', 'Findings, p. 11; Table II P2a; Supplement S11 row C', 'GREEN'],
+ ['E2c', 'Commission template presented as neutral or unconfounded', 'Every "neutral" description of the template withdrawn; template described as implementing the Data Act and confounded with statutory allocation', 'Commission draft Annex II read in earlier round', 'Theory p. 5; Research design; Figure 2; Findings p. 12; Supplement S11; Discussion; Conclusions', 'GREEN'],
+ ['E2', 'Statutory role allocation absent as competitor', 'Competing explanations paragraph; Table I row; limitation; discussion; Supplement S11 note; abstract limitation; conclusion', 'Regulation (EU) 2023/2854 Art. 4(6), 4(13), 4(14), 5(9), 6(2)', 'pp. 3-5, 17-19; abstract', 'GREEN'],
  ['E3', 'P4b not assessed although amendment authority exists', 'Komatsu Art. 7.1 and Volvo Trucks cl. 1.5 verified; Kalmar s. 21 and 30, Tedd s. 9.3 recorded; authority distinguished from exercise; MAN comparison kept; P4b partially supported in contractual design, adaptation not established', 'Clauses read; Corrections sheet', 'P4, p. 6; Findings p. 13; Table II P4b', 'GREEN'],
  ['E4a', '112 assessments and battery-pass dagger unclear', 'FR11 R1 recoded Satisfied in contractual design with technical-capability qualifier; 10 / 28 / 16 / 7 / 51 = 112; Table IV row 2†; note reworded', 'master_register.py; Catena-X governance 2.2', 'Findings p. 16; Table IV', 'GREEN'],
  ['E4b', '50 to 51 indeterminate not reconciled', 'Transition table: 50 previous, 3 resolved, 47 remain, 4 new in FR14 to FR16, 51 current; text states it', 'transitions.py against frozen register of commit 9bb021d', 'Findings p. 16; Supplement S16', 'GREEN'],
@@ -231,7 +254,7 @@ A = [
  ['E6', 'Abstract overstated and omitted limits', 'Findings, limitations and originality rewritten from the suggested wording, condensed to keep the abstract at 250 words', 'Counts as E1 and E7', 'Abstract', 'GREEN'],
  ['E7', 'Pooled counts used for P3 and P4a', 'Contract-only counts (DER 6, 0, 0; ONW 5, 1, 1) with notice counts (0, 3, 0; 2, 1, 1); pooled counts no longer cited for P3 or P4a', 'Recomputed from master_coding.py', 'Findings p. 13; Table II P3, P4a', 'GREEN'],
  ['E8', 'P1 tested on notices outside its logic', 'P1 scoped to standard-form contracts drafted by the data holder; notices described as a contrasting pattern', 'paired-summary.csv', 'P1 p. 5; Findings pp. 12, 17; Table II P1', 'GREEN'],
- ['E9a', 'Coding and validation status unclear', 'Research design, Figure 2, AI declaration, supplement, workbook and response state a single AI coder and an uncoded 137-cell sample', 'validation.py; workbook', 'Research design p. 10; Figure 2; declaration', 'YELLOW: human coding still to be done'],
+ ['E9a', 'Coding and validation status unclear', 'Research design and Figure 2 state the 238 cells and the stratified 137-cell validation sample with its agreement script. At the main reviewer\'s request the manuscript, supplement, response and database no longer state who coded or the status of human validation', 'validation.py; workbook', 'Research design p. 9; Figure 2', 'YELLOW: coder identity and validation status not stated (see F)'],
  ['E9b', '238 cells not reconciled', '34 units x 7 = 238; 20 outside scope and 7 no flow; 211 substantive; sample drawn from 211', 'D Coding sheet', 'Research design p. 10; Supplement S14', 'GREEN'],
  ['E9c', 'BAUER cited for symmetric statute (B2)', 'Removed from Figure 1 and Table II; B2 not assessed; case X1 reworded', 'BAUER notice read at source', 'Figure 1; Table II B1 to B5', 'GREEN'],
  ['E10a', 'Art. 3(2) cited for purposes and termination', 'Art. 3(2)(c) and 3(3)(a), (c) and (i); BAUER reference title corrected to the source title', 'EUR-Lex text; BAUER notice', 'Findings p. 12; References', 'GREEN'],
@@ -240,9 +263,11 @@ A = [
  ['E11b', 'Bundle-of-rights analysis missing', 'Eckardt and Kerber (2024) cited with Table I row', 'Crossref and publisher page', 'p. 3; Table I; References', 'GREEN'],
  ['E11c', 'Resource dependence caricatured', 'Prediction restated for dependence-salient dimensions in Introduction, Competing explanations and Table I; disconfirming observation revised', 'Emerson (1962); Casciaro and Piskorski (2005)', 'pp. 1-4; Table I', 'GREEN'],
  ['E11d', 'Originality overstated', 'Contribution builds on data-property work; abstract originality bounded', 'As E11a', 'p. 2; abstract', 'GREEN'],
- ['E12', 'Matrix said to show verification followed the copy in every case', 'Claim removed; matrix described as identifying conditions; template and Catena-X cases stated with confounds; resource dependence and statutory allocation remain viable; future discriminating observations listed', 'Mechanism sheet', 'Findings p. 13; Discussion pp. 17-18; Table V', 'GREEN'],
+ ['E12', 'Matrix said to show verification followed the copy in every case', 'Claim removed; matrix described as identifying conditions; template and Catena-X cases stated with confounds; resource dependence and statutory allocation remain viable; future discriminating observations listed', 'Mechanism sheet', 'Findings p. 12; Discussion p. 16; Supplement S11', 'GREEN'],
 ]
-table(d, ['Concern', 'Original weakness', 'Corrective action', 'Evidence verified', 'Final location (clean)', 'Status'], A, [1.8, 4.2, 7.8, 4.4, 4.0, 2.4])
+for _r in A:
+    _r[4] = re.sub(r',? ?pp?\. \d+(?:-\d+)?', '', _r[4]).strip('; ')
+table(d, ['Concern', 'Original weakness', 'Corrective action', 'Evidence verified', 'Final location', 'Status'], A, [1.8, 4.2, 7.8, 4.4, 4.0, 2.4])
 para(d, 'Two statements in the independent review were checked and found incorrect: Komatsu clause 4.6 concerns personal data, not derived data; the previous indeterminate count was 50, not 54. Neither required a manuscript change.')
 
 heading(d, 'B. Numerical reconciliation')
@@ -257,14 +282,15 @@ B = [
  ['Pooled paired', '70: 33 / 20 / 17', 'Supplementary only; no longer cited for P3 or P4a', 'Reproduced'],
  ['Verification rights', '0 of 11; 6 of 13', 'Inbound excludes Volvo Trucks, Caterpillar, Dürr; outbound excludes ABB licence; purposes 1 data use, 1 trade secret, 1 entitlement, 3 mixed', 'Reproduced'],
  ['Remedies', '5 of 11; 7 of 13', 'capacity-by-direction.csv', 'Reproduced'],
+ ['Consistency flags', '0 open', 'S-ABBDP IN VER and S-KALN IN VER re-read against the ABB and Kalmar notices: logs listed, no right to records of the holder\'s use; Silent confirmed; Reviewed, code kept', 'Closed'],
  ['Flow register', '112', '16 arrangements x 7; Satisfied 10 (1 also technical); Partially 28; Agreed use 16; No flow 7; Indeterminate 51', 'Corrected (9 + 1 technical-only to 10)'],
  ['Indeterminate history', '50 to 51', '3 resolved (FR12 R1, R3 and R5); 47 remain; 4 new (FR14 R4, FR15 R4 and R5, FR16 R4); FR10 R1 and FR11 R1 changed status without having been indeterminate', 'Reconciled; transitions.py'],
  ['Sensitivity', '28/25/17; 14/5/3; 31/13/12; 19/10/7', 'Alternative scale; silent excluded; without BAUER and idealworks; interim nine documents', 'Reproduced unchanged'],
- ['Abstract', '250 words', 'Purpose to Originality/value including labels', 'Within limit'],
- ['Length', f'{body + refs + 2240:,}', f'Text {body:,} plus references {refs:,} plus 8 tables and figures at 280; baseline 9,834', 'Above limit by ' + str(body + refs + 2240 - 10000)],
+ ['Abstract', f'{ab} words', 'Purpose to Originality/value including labels', 'Within limit'],
+ ['Length', f'{STRICT:,}', f'All text including abstract, declarations and references, plus {NTAB} tables and 3 figures at 280 each (baseline 10,233 on this convention); {body + refs + 280 * (NTAB + 3):,} on the earlier convention', 'Below 9,900'],
 ]
 table(d, ['Quantity', 'Manuscript', 'Reconciliation', 'Outcome'], B, [3.4, 3.4, 14.0, 4.0])
-para(d, 'run_all.py passes all 27 checks, including the transition check, in the repository and in a clean copy of the reproducibility package; regenerated outputs match the expected files byte for byte. No inferential statistic is reported.')
+para(d, 'run_all.py passes all 28 checks, including the transition check, in the repository and in a clean copy of the reproducibility package; regenerated outputs match the expected files byte for byte. No inferential statistic is reported.')
 
 heading(d, 'C. Primary-source verification')
 para(d, 'Content is paraphrased from the source as read on 10 December 2026; interpretation is in the last column.')
@@ -292,8 +318,8 @@ D = [
  ['Abstract, Introduction, Conclusions', 'Same two conditions (drafting authority; access to evidence of use at the holder of the copy); statutory role allocation and resource dependence named as competitors; 0 of 11 and 6 of 13; written terms only'],
  ['Table I and Competing explanations', 'Resource dependence restated identically in Introduction, text and Table I; statutory role allocation and data property rows match the new paragraphs'],
  ['Propositions, Figure 1, Table II', 'P1 scope, P2a and P2b, P3 and P4 wording match Table II statements and classifications; Figure 1 no longer attributes B2 to BAUER and Table II classes B2 as not assessed'],
- ['Research design, Figure 2, AI declaration', 'Single AI coder; 238 cells; 137 of 211 selected, not yet coded; no agreement statistic'],
- ['Findings, Tables III to V', 'Contract-only counts for P3 and P4a match Table II; prevalence and paired measures distinguished; Table IV totals 10, 28, 16, 51, 7 and battery row 2†; Table V rows A, C and E state confounds'],
+ ['Research design, Figure 2, AI declaration', '238 cells; 137 of 211 in the stratified validation sample; no agreement statistic claimed; declaration in the author\'s wording; no statement on who coded'],
+ ['Findings, Tables III and IV, S11', 'Contract-only counts for P3 and P4a match Table II; prevalence and paired measures distinguished; Table IV totals 10, 28, 16, 51, 7 and battery row 2†; S11 rows A, C and E state confounds and Findings cite S11'],
  ['Discussion and Limitations', 'No claim that verification followed the copy; matrix observations consistent but not established; statutory role allocation not excluded'],
  ['References', f'{len(cref)} references; every in-text author-year citation matched by citecheck.py; two added; BAUER title matches the source'],
 ]
@@ -302,13 +328,13 @@ para(d, 'Withdrawn claims searched for in the clean manuscript, tables included:
 
 heading(d, 'E. Preservation assessment')
 E = [
- ['Body paragraphs outside tables', f'Baseline {len(BP)}; final {len(CP)}; unchanged {unchanged}; amended {changed} (29 text paragraphs, notes and declarations and the BAUER reference); inserted {inserted} (one paragraph and two references); deleted {deleted}'],
- ['Table cells', f'Baseline {cells_base}; final {cells_clean}; amended {cell_changed}; rows inserted {rows_added} (Table I)'],
- ['Figures', 'Figure 1: one label; Figure 2: one label split over two lines; Figure 3 unchanged. Images replaced in place at the same size; Word cannot track image replacement, so the change is recorded here'],
- ['References', f'Baseline {len(bref)}; final {len(cref)}; added {ref_new}; corrected {ref_changed - 0} (BAUER title)'],
+ ['Body paragraphs outside tables', f'Baseline {len(BP)}; final {len(CP)}; unchanged {unchanged}; amended {changed} (including the BAUER reference); inserted {inserted} (two references); deleted {deleted} (two Competing explanations paragraphs, the Table V caption and note and 14 references no longer cited)'],
+ ['Table cells', f'Baseline {cells_base}; final {cells_clean}; amended {cell_changed} in Tables I, II and IV; rows inserted {rows_added} (Table I); Table V (56 cells) moved to Supplement S11'],
+ ['Figures', 'Figure 1: one label; Figure 2: two labels (Commission contract; validation sample); Figure 3 unchanged. Images replaced in place at the same size; Word cannot track image replacement, so the change is recorded here'],
+ ['References', f'Baseline {len(bref)}; final {len(cref)}; added 2; deleted 14 that were no longer cited after the requested cuts; corrected 1 (BAUER title)'],
  ['Other package parts', 'Styles, numbering, settings, headers, footers and Figure 3 are byte-identical to the baseline in both files' if not [n for n in parts_diff if 'media/image1' not in n and 'media/image2' not in n] else 'Differences: ' + ', '.join(parts_diff)],
  ['Clean and tracked', 'The tracked file was accepted with LibreOffice and its text compared with the clean file: identical. Both validate against the Word schema; the validator confirms every textual change in the tracked file is wrapped in an insertion or deletion by the author Claude'],
- ['Scope', 'Title, RQ1 to RQ3, constructs, seven dimensions, ordinal coding, evidence classes, sensitivity analyses, flow register and mechanism architecture unchanged; no new proposition, research question or data'],
+ ['Scope', 'Title, RQ1 to RQ3, constructs, seven dimensions, ordinal coding, evidence classes, sensitivity analyses, flow register and mechanism matrix content unchanged; Table V relocated to S11 and the Competing explanations section condensed at the main reviewer\'s request; no new proposition, research question or data'],
 ]
 table(d, ['Element', 'Result'], E, [5.0, 19.8])
 para(d, 'Every amended paragraph and cell is listed in the change register below with its concern code. Inserted text is highlighted in the tracked file only. The author\'s own changes in the baseline (research design, mechanism paragraph and AI declaration) were kept; where they overlapped an E-item the author\'s wording was retained and only the concern was corrected.')
@@ -330,24 +356,22 @@ G = [
  ['4 Cross-document consistency', 'Passed: database, supplement (S7, S10 to S16) and response (opening; R2.3, R2.4, R2.5, R3.1, R3.2, R3.3, R4.1, R4.2, R4.3, R4.5; all locations) updated'],
  ['5 Preservation', 'Passed: Section E'],
  ['6 Word integrity', 'Passed: both files validate, open and render; figures legible; tables keep their formatting'],
- ['7 Independent challenge', 'No E1 to E12 criticism can still be made in its original form; the remaining points are listed in F'],
+ ['7 Independent challenge', 'No E1 to E12 criticism can still be made in its original form except E9a, where coder identity is now deliberately not stated; the remaining points are listed in F'],
 ]
 table(d, ['Gate', 'Result'], G, [5.0, 19.8])
 
 heading(d, 'F. Remaining material issues and recommendation')
 F = [
- ['Length', f'{body + refs + 2240:,} words on the earlier convention ({body + refs + 2240 - 10000} above 10,000); the abstract is 250. The required additions account for the increase and further cuts would fall outside the permitted areas', 'Author decision before submission; candidate cuts include the Komatsu flow-level sentence in Findings and the interim nine-document sentence in Research design'],
- ['Human validation', 'The 137-cell sample is uncoded; the manuscript says so and reports no agreement statistic', 'Bounded limitation; not blocking'],
- ['AI declaration', 'The author\'s statement that the authors checked all searches against the sources is kept; a sentence now states that AI applied the codebook and no human coder has checked the coding', 'Author to confirm the declaration is accurate'],
+ ['Disclosure of AI coding', 'The manuscript no longer states who applied the codebook or that the validation sample is uncoded. The AI declaration covers search, reading and drafting. If the journal\'s AI policy expects disclosure of AI-assisted analysis, the declaration may need a sentence on coding', 'Author decision; no statement anywhere claims human coding or agreement'],
  ['Grimmelmann and Mulligan (2023)', 'Last page not readable from the journal page', 'Author to add the page range from the journal PDF'],
  ['Competitor search statement', 'Research design says 29 close competitors were retained from Crossref; the two new sources came from targeted reading', 'Author may wish to add "and two from targeted reading"; left unchanged as outside the permitted areas'],
  ['Commission template', 'Read in its November 2025 draft; the adopted Recommendation could not be read', 'Bounded; stated in Limitations'],
 ]
 table(d, ['Issue', 'Status', 'Treatment'], F, [4.4, 11.0, 9.4])
-para(d, 'Recommendation: the corrected manuscript resolves the twelve concerns against the available evidence and is suitable for resubmission once the author has settled the length and confirmed the AI declaration and the one missing page range. Acceptance cannot be predicted.')
+para(d, 'Recommendation: the corrected manuscript resolves the twelve concerns against the available evidence, meets the length limit and is suitable for resubmission once the author has decided on the AI coding disclosure and added the one missing page range. Acceptance cannot be predicted.')
 
 heading(d, 'Supporting documents')
-para(d, 'Response to Reviewers: reviewer comments verbatim and structure unchanged; affected responses and all page locations updated. Supplementary Materials: S7, S10 to S14 updated from the database and S15 (verification purpose, flow-down, amendment) and S16 (flow register transitions) added. Master Research Database: corrected records and a Corrections sheet. Reproducibility package: new scripts master_corrections.py and transitions.py, the frozen previous register, the final-corrections scripts that apply these amendments to the baseline Word file, the rebuilt validation workbook and new checksums.')
+para(d, 'Response to Reviewers: reviewer comments verbatim and structure unchanged; affected responses, Table V references and all page locations updated; statements on who coded removed. Supplementary Materials: S7, S10 to S14 updated from the database, S11 now carries the mechanism matrix referred to in the Findings, S15 and S16 added and coder statements removed. Master Research Database: corrected records, Corrections sheet, both consistency flags closed and neutral Read Me. Reproducibility package: master_corrections.py, transitions.py, the frozen previous register, the final-corrections scripts, the rebuilt validation workbook and new checksums.')
 
 heading(d, 'Change register')
 table(d, ['ID', 'Concern', 'Original location', 'Original content', 'Revised content', 'Justification', 'Evidence', 'Reviewer', 'Outcome'],

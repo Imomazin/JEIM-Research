@@ -23,6 +23,8 @@ RULES = [
 REVIEWED = {
     ('S-ABBL', 'IN', 'PTM'): 'Reviewed: survival of ABB rights over pre-termination data is an express grant; code kept',
     ('S-ABBMC', 'IN', 'ENF'): 'Reviewed: notice states no complaint procedure; silent is correct; code kept',
+    ('S-ABBDP', 'IN', 'VER'): 'Reviewed, code kept: notice Annex A lists portal-usage and data-upload logs among stored data but grants no user right to inspect logs or records of ABB use; the rule is triggered by the word records',
+    ('S-KALN', 'IN', 'VER'): 'Reviewed, code kept: notice lets the user access the Data by MyKalmar ticket but grants no right to records of Kalmar use; data access is not verification of use',
 }
 CORRECTED = [('S-CAT', 'OUT', 'VER', 'Restrictive to Qualified', 'Records on request treated like documentation on request')]
 

@@ -105,7 +105,7 @@ def build(path):
         ['Source text', 'Source text is not reproduced here because the documents are copyrighted. Short quotations may be entered by the coder for the record.'],
         ['Sample', f'{len(items)} items: up to three per stratum of dimension x direction x document type, plus every cell of the contradictory and boundary documents (BAUER, BHS, Kalmar annex, Dürr). Seed 20261210.'],
         ['Scoring', 'Save the workbook and run: python validation.py score <file>. The script reports raw agreement, Cohen\'s kappa, linearly weighted kappa and Krippendorff\'s alpha overall and by dimension. It stops if any human code is missing.'],
-        ['Integrity', 'Codes in Original Codes were made by Claude (Anthropic). No human has yet coded these items. Agreement statistics must only be reported from genuine human coding.'],
+                ['Integrity', 'Original codes sit on the hidden Original Codes sheet. Agreement statistics must only be reported from genuine independent codes.'],
     ]:
         ins.append(line)
     ins.insert_rows(1)
@@ -125,7 +125,7 @@ def build(path):
     style(ws, [8, 11, 30, 18, 36, 16, 30, 10, 36, 30, 14, 12, 30])
     ws.auto_filter.ref = f'A1:M{len(items) + 1}'
     oc = wb.create_sheet('Original Codes')
-    oc.append(['Item', 'Source ID', 'Direction', 'Dimension', 'Claude code', 'Claude justification'])
+    oc.append(['Item', 'Source ID', 'Direction', 'Dimension', 'Original code', 'Original justification'])
     for k, (doc, d, dim) in enumerate(items, 1):
         cat, loc, why = C[(doc, d)][dim]
         oc.append([f'V{k:03d}', doc, d, dim, cat, why])

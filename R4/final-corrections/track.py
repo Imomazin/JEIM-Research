@@ -5,7 +5,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 BASE = os.environ.get('JEIM_BASELINE_UNPACKED', '/home/claude/r5/un')
-from edits import PARA, NEW_PARA, CELL, ROWS, REFS
+from edits import PARA, NEW_PARA, CELL, ROWS, REFS, DEL_PARA, DEL_TABLE
 
 MODE, OUT = sys.argv[1], sys.argv[2]
 TR = MODE == 'tracked'
@@ -246,6 +246,53 @@ def insert_row(x, anchor, texts, cid):
     return x[:e] + out + x[e:]
 
 
+def del_runs(p):
+    """wrap every run of a paragraph in a tracked deletion"""
+    def rep(m):
+        r = m.group(0).replace('<w:t>', '<w:delText>').replace('<w:t ', '<w:delText ').replace('</w:t>', '</w:delText>')
+        return f'<w:del {attrs()}>{r}</w:del>'
+    return re.sub(r'<w:r>.*?</w:r>|<w:r .*?</w:r>', rep, p, flags=re.S)
+
+
+def mark_ppr_del(p):
+    m = re.search(r'<w:pPr>.*?</w:pPr>', p, flags=re.S)
+    if not m:
+        return re.sub(r'(<w:p[^>]*>)', r'\1<w:pPr><w:rPr><w:del ' + attrs() + '/></w:rPr></w:pPr>', p, count=1)
+    ppr = m.group(0)
+    if '<w:rPr>' in ppr:
+        ppr2 = ppr.replace('<w:rPr>', '<w:rPr><w:del ' + attrs() + '/>', 1)
+    else:
+        ppr2 = ppr.replace('</w:pPr>', '<w:rPr><w:del ' + attrs() + '/></w:rPr></w:pPr>')
+    return p[:m.start()] + ppr2 + p[m.end():]
+
+
+def delete_para(x, snippet, cid):
+    s, e = find_para(x, snippet, startswith=True)
+    p = x[s:e]
+    LOG.append((cid, 'deleted paragraph', ptext(p), ''))
+    if not TR:
+        return x[:s] + x[e:]
+    return x[:s] + mark_ppr_del(del_runs(p)) + x[e:]
+
+
+def delete_table(x, caption, cid):
+    s, e = find_para(x, caption, startswith=True)
+    ts = x.index('<w:tbl>', e)
+    te = x.index('</w:tbl>', ts) + len('</w:tbl>')
+    tb = x[ts:te]
+    LOG.append((cid, 'deleted table', ' | '.join(ptext(r) for r in re.findall(r'<w:tr[ >].*?</w:tr>', tb, flags=re.S)), ''))
+    if not TR:
+        return x[:ts] + x[te:]
+    tb = re.sub(r'<w:r>.*?</w:r>|<w:r .*?</w:r>', lambda m: f'<w:del {attrs()}>' + m.group(0).replace('<w:t>', '<w:delText>').replace('<w:t ', '<w:delText ').replace('</w:t>', '</w:delText>') + '</w:del>', tb, flags=re.S)
+    def trpr(m):
+        r = m.group(0)
+        if '<w:trPr>' in r:
+            return r.replace('</w:trPr>', f'<w:del {attrs()}/></w:trPr>', 1)
+        return re.sub(r'(<w:tr[^>]*>)', r'\1<w:trPr><w:del ' + attrs() + '/></w:trPr>', r, count=1)
+    tb = re.sub(r'<w:tr[ >].*?</w:tr>', trpr, tb, flags=re.S)
+    return x[:ts] + tb + x[te:]
+
+
 x = open(os.path.join(BASE, 'word', 'document.xml')).read()
 # group edits by target paragraph so each paragraph is rebuilt once from the baseline
 groups = {}
@@ -270,6 +317,10 @@ for cid, _, anc, texts in ROWS:
     x = insert_row(x, anc, texts, cid)
 for cid, _, anc, text in REFS:
     x = insert_before(x, anc, text, cid)
+for cid, _, cap in DEL_TABLE:
+    x = delete_table(x, cap, cid)
+for cid, _, snip in DEL_PARA:
+    x = delete_para(x, snip, cid)
 open(OUT, 'w').write(x)
 import json
 json.dump(LOG, open(OUT + '.log.json', 'w'), indent=1, ensure_ascii=False)

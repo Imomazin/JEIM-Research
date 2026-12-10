@@ -92,6 +92,9 @@ def main():
     flag = sum(1 for r in rows('flow-register-transitions.csv')[1:]) == 26
     ok &= flag
     print('PASS' if flag else 'FAIL', 'transition records 26 (5 changed, 21 new)')
+    open_flags = [r for r in rows('consistency-checks.csv')[1:] if r and r[-1] == 'Open']
+    ok &= not open_flags
+    print('PASS' if not open_flags else 'FAIL', 'consistency flags open:', len(open_flags))
     try:
         import openpyxl  # noqa: F401
         subprocess.run([sys.executable, '-I', 'build_workbook.py', os.path.join(ROOT, 'outputs', 'JEIM R4 Master Research Database (regenerated).xlsx')], cwd=MASTER, check=True)

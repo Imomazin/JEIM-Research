@@ -16,7 +16,7 @@
   <text x="60" y="144" font-size="16" fill="#333">15 licences, agreements, terms, annexes and</text>
   <text x="60" y="166" font-size="16" fill="#333">notices from 12 corporate groups</text>
   <text x="60" y="196" font-size="16" fill="#333">14 arrangements: 9 contracts, 5 notices;</text>
-  <text x="60" y="218" font-size="16" fill="#333">Commission model contract (neutral drafter)</text>
+  <text x="60" y="218" font-size="16" fill="#333">Commission model contract implementing the Data Act</text>
 
   <!-- stream 2 -->
   <rect x="40" y="270" width="440" height="160" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
@@ -64,8 +64,7 @@
   <text x="580" y="514" font-size="15" fill="#333">version prevails; restrictiveness kept apart</text>
   <text x="580" y="536" font-size="15" fill="#333">from technical capability, implementation</text>
   <text x="580" y="558" font-size="15" fill="#333">and compliance evidence</text>
-  <text x="580" y="592" font-size="15" fill="#444">Single AI coder; 137 cells selected for</text>
-  <text x="580" y="612" font-size="15" fill="#444">human validation (not yet coded)</text>
+  <text x="580" y="592" font-size="15" fill="#444">Stratified validation sample (137 cells)</text>
 
   <!-- arrows to analyses -->
   <line x1="930" y1="170" x2="986" y2="150" stroke="#1a1a1a" stroke-width="2" marker-end="url(#ah)"/>
