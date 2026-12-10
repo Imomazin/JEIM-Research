@@ -1,0 +1,3 @@
+direction,Restrictive,Qualified,Silent,Permissive,n_cells
+MFR>USR,22,11,23,1,57
+SRC>MFR,2,10,19,11,42

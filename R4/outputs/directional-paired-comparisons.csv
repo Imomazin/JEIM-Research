@@ -1,0 +1,37 @@
+doc,doc_type,dim,src,mfr,main,sens
+ABBL,Data licence template,ONW,Permissive,Restrictive,MFR stronger,MFR stronger
+BAU,Pre-contractual notice,PUR,Qualified,Silent,SRC stronger,SRC stronger
+BAU,Pre-contractual notice,DER,Silent,Silent,Equal,Equal
+BAU,Pre-contractual notice,ONW,Restrictive,Silent,SRC stronger,SRC stronger
+BAU,Pre-contractual notice,VER,Silent,Silent,Equal,Equal
+BAU,Pre-contractual notice,ENF,Qualified,Silent,SRC stronger,SRC stronger
+BAU,Pre-contractual notice,PTM,Qualified,Silent,SRC stronger,SRC stronger
+BAU,Pre-contractual notice,COM,Silent,Qualified,MFR stronger,MFR stronger
+IDW,Pre-contractual notice,PUR,Silent,Silent,Equal,Equal
+IDW,Pre-contractual notice,DER,Silent,Silent,Equal,Equal
+IDW,Pre-contractual notice,ONW,Silent,Qualified,MFR stronger,MFR stronger
+IDW,Pre-contractual notice,VER,Silent,Silent,Equal,Equal
+IDW,Pre-contractual notice,ENF,Silent,Silent,Equal,Equal
+IDW,Pre-contractual notice,PTM,Qualified,Silent,SRC stronger,SRC stronger
+IDW,Pre-contractual notice,COM,Silent,Silent,Equal,Equal
+KAL,Data notice,PUR,Permissive,Qualified,MFR stronger,MFR stronger
+KAL,Data notice,DER,Permissive,Restrictive,MFR stronger,MFR stronger
+KAL,Data notice,ONW,Qualified,Restrictive,MFR stronger,MFR stronger
+KAL,Data notice,VER,Silent,Silent,Equal,Equal
+KAL,Data notice,ENF,Qualified,Silent,SRC stronger,SRC stronger
+KAL,Data notice,PTM,Permissive,Silent,MFR stronger,Equal
+KAL,Data notice,COM,Silent,Restrictive,MFR stronger,MFR stronger
+KOM,Terms and data licence,PUR,Qualified,Permissive,SRC stronger,SRC stronger
+KOM,Terms and data licence,DER,Permissive,Qualified,MFR stronger,MFR stronger
+KOM,Terms and data licence,ONW,Qualified,Qualified,Equal,Equal
+KOM,Terms and data licence,VER,Silent,Restrictive,MFR stronger,MFR stronger
+KOM,Terms and data licence,ENF,Silent,Restrictive,MFR stronger,MFR stronger
+KOM,Terms and data licence,PTM,Permissive,Qualified,MFR stronger,MFR stronger
+KOM,Terms and data licence,COM,Restrictive,Restrictive,Equal,Equal
+SAN,Service terms,PUR,Permissive,Restrictive,MFR stronger,MFR stronger
+SAN,Service terms,DER,Permissive,Restrictive,MFR stronger,MFR stronger
+SAN,Service terms,ONW,Qualified,Restrictive,MFR stronger,MFR stronger
+SAN,Service terms,VER,Silent,Restrictive,MFR stronger,MFR stronger
+SAN,Service terms,ENF,Silent,Restrictive,MFR stronger,MFR stronger
+SAN,Service terms,PTM,Silent,Qualified,MFR stronger,MFR stronger
+SAN,Service terms,COM,Silent,Restrictive,MFR stronger,MFR stronger
