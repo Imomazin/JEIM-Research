@@ -1,0 +1,11 @@
+pattern,provider_check,consumer_check,source,classification
+PROVIDE_ACCESS,1,1,https://international-data-spaces-association.github.io/DataspaceConnector/Documentation/v6/UsageControl,documented implementation
+PROHIBIT_ACCESS,1,0,https://international-data-spaces-association.github.io/DataspaceConnector/Documentation/v6/UsageControl,documented implementation
+USAGE_DURING_INTERVAL,1,1,https://international-data-spaces-association.github.io/DataspaceConnector/Documentation/v6/UsageControl,documented implementation
+USAGE_UNTIL_DELETION,1,1,https://international-data-spaces-association.github.io/DataspaceConnector/Documentation/v6/UsageControl,documented implementation
+DURATION_USAGE,0,1,https://international-data-spaces-association.github.io/DataspaceConnector/Documentation/v6/UsageControl,documented implementation
+USAGE_LOGGING,0,1,https://international-data-spaces-association.github.io/DataspaceConnector/Documentation/v6/UsageControl,documented implementation
+N_TIMES_USAGE,0,1,https://international-data-spaces-association.github.io/DataspaceConnector/Documentation/v6/UsageControl,documented implementation
+USAGE_NOTIFICATION,0,1,https://international-data-spaces-association.github.io/DataspaceConnector/Documentation/v6/UsageControl,documented implementation
+CONNECTOR_RESTRICTED_USAGE,1,0,https://international-data-spaces-association.github.io/DataspaceConnector/Documentation/v6/UsageControl,documented implementation
+SECURITY_PROFILE_RESTRICTED_USAGE,1,0,https://international-data-spaces-association.github.io/DataspaceConnector/Documentation/v6/UsageControl,documented implementation
