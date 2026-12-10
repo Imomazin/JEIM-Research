@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Liberation Sans, Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#777"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#ffffff"/>
+
+  <!-- separate directions strip -->
+  <rect x="40" y="24" width="1520" height="58" fill="#f2f2f2" stroke="#bdbdbd" stroke-width="1.5"/>
+  <text x="60" y="60" font-size="21" font-weight="bold" fill="#1a1a1a">Directions coded separately</text>
+  <text x="365" y="60" font-size="21" fill="#1a1a1a">payment  ·  operational data  ·  contractual obligation  ·  decision authority  ·  enforcement rights</text>
+
+  <!-- conditions column -->
+  <text x="40" y="128" font-size="20" font-weight="bold" fill="#1a1a1a">Conditions at the host</text>
+  <rect x="40" y="145" width="250" height="92" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="58" y="182" font-size="20" font-weight="bold">Hosting of data</text>
+  <text x="58" y="210" font-size="17" fill="#333">possession of copies and</text>
+  <text x="58" y="230" font-size="17" fill="#333">derivatives</text>
+  <rect x="40" y="257" width="250" height="92" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="58" y="294" font-size="20" font-weight="bold">Drafting authority</text>
+  <text x="58" y="322" font-size="17" fill="#333">sets and amends standard</text>
+  <text x="58" y="342" font-size="17" fill="#333">terms for all customers</text>
+  <rect x="40" y="369" width="250" height="92" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="58" y="406" font-size="20" font-weight="bold">Observability of use</text>
+  <text x="58" y="434" font-size="17" fill="#333">host sees use; source does</text>
+  <text x="58" y="454" font-size="17" fill="#333">not see host's use</text>
+  <path d="M290,303 L338,303" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#ah)"/>
+  <path d="M300,191 L300,415" stroke="#1a1a1a" stroke-width="2.5" fill="none"/>
+  <path d="M290,191 L300,191 M290,415 L300,415" stroke="#1a1a1a" stroke-width="2.5"/>
+
+  <!-- capacity header -->
+  <text x="350" y="128" font-size="20" font-weight="bold" fill="#1a1a1a">Direction-specific governance capacity</text>
+  <text x="380" y="166" font-size="17" fill="#333" text-anchor="middle">Specify</text>
+  <text x="590" y="166" font-size="17" fill="#333" text-anchor="middle">Propagate</text>
+  <text x="800" y="166" font-size="17" fill="#333" text-anchor="middle">Verify</text>
+  <text x="1010" y="166" font-size="17" fill="#333" text-anchor="middle">Enforce</text>
+
+  <!-- lane A: host-protective -->
+  <text x="350" y="196" font-size="18" font-weight="bold" fill="#1a1a1a">Data leaving the host: terms protect the host</text>
+  <g stroke="#1a1a1a" stroke-width="2" fill="#d9d9d9">
+    <rect x="320" y="208" width="120" height="70"/>
+    <rect x="530" y="208" width="120" height="70"/>
+    <rect x="740" y="208" width="120" height="70"/>
+    <rect x="950" y="208" width="120" height="70"/>
+  </g>
+  <g font-size="15" fill="#1a1a1a" text-anchor="middle">
+    <text x="380" y="238">precise uses</text><text x="380" y="258">and purposes</text>
+    <text x="590" y="238">one flow-down</text><text x="590" y="258">instrument</text>
+    <text x="800" y="238">audit, logs,</text><text x="800" y="258">protection</text>
+    <text x="1010" y="238">revocation,</text><text x="1010" y="258">deletion</text>
+  </g>
+  <g stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#ah)">
+    <path d="M440,243 L528,243"/><path d="M650,243 L738,243"/><path d="M860,243 L948,243"/><path d="M1070,243 L1198,243"/>
+  </g>
+  <rect x="1200" y="205" width="360" height="76" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="1380" y="238" font-size="18" text-anchor="middle" font-weight="bold">Host-protective requirement</text>
+  <text x="1380" y="262" font-size="17" text-anchor="middle">specified, verified and enforced</text>
+
+  <!-- P1 badge -->
+  <rect x="1250" y="288" width="64" height="40" fill="#1a1a1a"/>
+  <text x="1282" y="315" font-size="20" fill="#ffffff" text-anchor="middle" font-weight="bold">P1</text>
+  <text x="1326" y="315" font-size="16" fill="#1a1a1a">contrast between directions</text>
+
+  <!-- lane B: source-protective -->
+  <text x="350" y="326" font-size="18" font-weight="bold" fill="#1a1a1a">Data reaching the host and onwards: terms protect the source</text>
+  <g stroke="#555" stroke-width="2" stroke-dasharray="7 5" fill="#ffffff">
+    <rect x="320" y="338" width="120" height="70"/>
+    <rect x="530" y="338" width="120" height="70"/>
+    <rect x="740" y="338" width="120" height="70"/>
+    <rect x="950" y="338" width="120" height="70"/>
+  </g>
+  <g font-size="15" fill="#333" text-anchor="middle">
+    <text x="380" y="368">broad or</text><text x="380" y="388">silent terms</text>
+    <text x="590" y="368">one tier or</text><text x="590" y="388">best efforts</text>
+    <text x="800" y="368">no source</text><text x="800" y="388">access to use</text>
+    <text x="1010" y="368">statutory</text><text x="1010" y="388">complaint</text>
+  </g>
+  <g stroke="#555" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ahg)">
+    <path d="M440,373 L528,373"/><path d="M650,373 L738,373"/><path d="M860,373 L948,373"/><path d="M1070,373 L1198,373"/>
+  </g>
+  <!-- attenuation markers -->
+  <g font-size="14" fill="#1a1a1a" text-anchor="middle" font-style="italic">
+    <text x="485" y="434">not incorporated</text>
+    <text x="695" y="434">derivatives unclear</text>
+    <text x="905" y="434">not monitorable</text>
+    <text x="1130" y="440">not enforceable</text>
+  </g>
+  
+  <rect x="1200" y="335" width="360" height="76" fill="#f2f2f2" stroke="#1a1a1a" stroke-width="2.5"/>
+  <text x="1380" y="368" font-size="18" text-anchor="middle" font-weight="bold">Direction-specific latent gap</text>
+  <text x="1380" y="392" font-size="17" text-anchor="middle">where evidence shows non-coverage</text>
+  <path d="M1380,411 L1380,470" stroke="#777" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ahg)"/>
+  <rect x="1240" y="472" width="280" height="54" fill="#ffffff" stroke="#777" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="1380" y="505" font-size="16" text-anchor="middle" fill="#333">Realised failure if traced to it</text>
+
+  <!-- antecedent inputs into lane B -->
+  <rect x="280" y="560" width="200" height="74" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="380" y="592" font-size="17" text-anchor="middle" font-weight="bold">Change in data use</text>
+  <text x="380" y="616" font-size="15" text-anchor="middle">new processors or training</text>
+  <path d="M380,560 L380,412" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#ah)"/>
+  <rect x="352" y="482" width="56" height="34" fill="#1a1a1a"/><text x="380" y="505" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">P5</text>
+
+  <rect x="490" y="560" width="200" height="74" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="590" y="592" font-size="17" text-anchor="middle" font-weight="bold">Dispersion</text>
+  <text x="590" y="616" font-size="15" text-anchor="middle">number of recipients</text>
+  <path d="M590,560 L590,412" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#ah)"/>
+  <rect x="562" y="482" width="56" height="34" fill="#1a1a1a"/><text x="590" y="505" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">P4</text>
+
+  <rect x="700" y="560" width="200" height="74" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="800" y="592" font-size="17" text-anchor="middle" font-weight="bold">Transformation</text>
+  <text x="800" y="616" font-size="15" text-anchor="middle">derived data and models</text>
+  <path d="M705,560 L705,448" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#ah)"/>
+  <rect x="677" y="482" width="56" height="34" fill="#1a1a1a"/><text x="705" y="505" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">P3</text>
+
+  <!-- P2 bracket on verify/enforce -->
+  <path d="M740,292 L1070,292" stroke="#1a1a1a" stroke-width="2" fill="none"/>
+  <path d="M740,286 L740,298 M1070,286 L1070,298" stroke="#1a1a1a" stroke-width="2"/>
+  <rect x="877" y="281" width="56" height="22" fill="#1a1a1a"/><text x="905" y="298" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold">P2</text>
+
+  <!-- boundary conditions -->
+  <rect x="40" y="680" width="1520" height="150" fill="#f2f2f2" stroke="#1a1a1a" stroke-width="1.5"/>
+  <text x="60" y="714" font-size="20" font-weight="bold" fill="#1a1a1a">Boundary conditions that weaken the asymmetry (−)</text>
+  <g font-size="17" fill="#1a1a1a">
+    <text x="60" y="752">No data reach the host</text>
+    <text x="360" y="752">Statute imposes the same duty</text>
+    <text x="700" y="752">Negotiated terms with</text>
+    <text x="1010" y="752">Shared rulebook with</text>
+    <text x="1290" y="752">Source controls an</text>
+    <text x="60" y="776" fill="#444">(Dürr case)</text>
+    <text x="360" y="776">in both directions (Bauer case)</text>
+    <text x="700" y="776">countervailing power</text>
+    <text x="1010" y="776">symmetric enforcement</text>
+    <text x="1290" y="776">enforcement point</text>
+  </g>
+  <path d="M1100,680 L1100,600" stroke="#777" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ahg)"/>
+  <text x="1115" y="645" font-size="15" fill="#444">moderate P1 to P5</text>
+  <text x="60" y="812" font-size="15" fill="#444">Dashed elements: lower capacity or conditional relationships. Labels P1 to P5 mark the propositions; none is tested causally.</text>
+
+  <!-- legend line -->
+  <text x="40" y="866" font-size="15" fill="#333">Solid boxes: capacity high for the protected party. Dashed boxes: capacity lower. Italic labels: the four conditions of downstream obligation attenuation. A gap requires positive evidence of non-coverage.</text>
+</svg>
