@@ -1,0 +1,10 @@
+source_id,requirement,status,evidence_type
+DCM26,partner identifier,optional,normative specification
+DCM26,partner group,optional,normative specification
+DCM26,membership,optional,normative specification
+DCM26,governance agreement,mandatory,normative specification
+DCM26,purpose cx.dcm.base:1,mandatory,normative specification
+DCM26,contract reference,optional,normative specification
+DCM25,partner restriction,recommended,normative specification
+DCM25,membership credential,recommended,normative specification
+DCM25,DCM framework credential,recommended,normative specification
