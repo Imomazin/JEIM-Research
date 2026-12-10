@@ -1,0 +1,20 @@
+Count,Value,Definition
+Candidate sources in the author's acquisition manifest,59,archive-manifest.json entries
+"Unique sources examined (register rows, including new sources)",62,Sheet A
+Sources included as evidence,54,"Inclusion begins ""Included"""
+Sources excluded after access,8,"Unreadable, out of scope or no governance content"
+"Manifest items not coded (unavailable, duplicate or not used)",6,Sheet H
+Manufacturer documents coded,15,Including Kalmar notice; excluding MAN 1.0.2 (comparison only)
+Manufacturer arrangements (contract prevails over notice),14,Unit of the paired analysis
+Independent corporate groups among manufacturer arrangements,12,Independence groups
+Ecosystem rules and specifications included,22,Classes E and F
+Application reports included,14,"Classes B, C and G"
+Arrangement records in sheet B,31,All settings
+Directional flow records in sheet C,42,Coded flows
+Governance coding cells (documents x directions x dimensions),238,"Sheet D, all coded documents"
+Governance coding cells for manufacturer documents,210,15 documents x 2 directions x 7
+In-scope cells at arrangement level,168,"Restrictive, qualified, silent or permissive"
+Paired comparisons at arrangement level,70,"Host stronger 33, equal 20, source stronger 17"
+"Paired comparisons, alternative scale",70,"Host stronger 28, equal 25, source stronger 17"
+Flow register applications,16,Arrangements assessed
+Flow register assessments,112,Indeterminate 51; Not applicable 7; Not applicable by agreement 16; Partially satisfied 28; Satisfied in contractual design 9; Supported by technical capability 1

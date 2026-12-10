@@ -13,7 +13,8 @@ from openpyxl.utils import get_column_letter
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from master_coding import C, DIMS, SUB  # noqa: E402
-from master_data import ACCESS, ARRANGEMENTS, NOT_READ, SOURCES  # noqa: E402
+from master_data import ACCESS, ARCHIVE_RESOLUTION, ARRANGEMENTS, SOURCES  # noqa: E402
+from master_mechanism import MECH, MECH_HEADER, P2, P2_HEADER  # noqa: E402
 from master_other import CASES, EXCLUSIONS, FLOWS, HISTORY, POLICY_CLASSES, TECH  # noqa: E402
 from master_register import HEADER as FR_HEADER, PROP_HEADER, PROPOSITIONS, applications  # noqa: E402
 
@@ -79,8 +80,8 @@ def main(path):
 
     readme = [
         ['Purpose', 'Harmonised evidence base for the fourth revision of JEIM-05-2026-0889, "Governing Data Flows in Servitised Manufacturing Systems".'],
-        ['Access date', f'Sources read between 9 and {ACCESS[-2:]} December 2026 through a web retrieval tool; archived copies held by the author were not opened in this workspace.'],
-        ['Coder', 'Claude (Anthropic AI assistant) applied the codebook on the author\'s instruction. No second coder; no intercoder agreement statistic. Every code carries a locator and justification so that a human coder can check it.'],
+        ['Access date', f'Sources read at their original addresses between 9 and {ACCESS[-2:]} December 2026 through a web retrieval tool; the archive artifacts could not be downloaded in this workspace, so every manifest item was sought at its original URL (sheet H).'],
+        ['Coder', 'Claude (Anthropic AI assistant) applied the codebook on the author\'s instruction. No human has checked the codes; no agreement statistic exists. A blind validation workbook (137 cells) and scoring script are supplied.'],
         ['Evidence classes', 'A independently documented operation; B reported operational with identifiable participants; C real-data pilot or demonstration; D contractual authorisation or requirement; E technical specification; F ecosystem governance requirement; G proposed or planned; H inference requiring corroboration.'],
         ['Coding categories', 'Restrictive; Qualified; Silent; Permissive; Indeterminate; Outside scope; No flow. Silence is not coded as permission.'],
         ['Directions', 'IN: data from the customer\'s asset to the host and onwards, protecting the source. OUT: data from the data holder to the user and user-designated recipients, protecting the holder. ROLE: ecosystem rule binding whichever party provides or consumes.'],
@@ -88,7 +89,7 @@ def main(path):
         ['Separated attributes', 'Contractual restrictiveness (sheet D); allocation of rights (sheet D, COM and DER); technical enforcement capacity (sheet E); verification capacity (sheet D, VER and subcategories); implementation and compliance evidence (sheets B and Flow Register).'],
         ['Unit of analysis', 'Directional flow within an arrangement. Independence groups (sheet B) mark documents that are not independent observations.'],
         ['Reproduction', 'R4/master/master_analysis.py writes every count in the Analysis sheet; R4/code/directional_analysis.py reproduces the interim counts (22 of 57; 2 of 42; 19, 10 and 7).'],
-        ['Sheets', 'A Sources; B Arrangements; C Flows; D Coding; E Technical; F Cases; G History; H Exclusions; Analysis; Flow Register; Propositions.'],
+        ['Sheets', 'A Sources; B Arrangements; C Flows; D Coding; E Technical; F Cases; G History; H Exclusions; Analysis; Mechanism; Counts; Flow Register; Propositions. The blind human validation workbook is supplied separately in the reproducibility package.'],
     ]
     sheet(wb, 'Read Me', ['Item', 'Description'], readme, [22, 120], filt=False)
 
@@ -131,8 +132,9 @@ def main(path):
                             'Earlier text', 'Later text', 'Change', 'Interpretation', 'Sources'],
           [list(h) for h in HISTORY], [26, 16, 16, 11, 11, 22, 26, 30, 10, 36, 20])
 
-    ex = [list(e) for e in EXCLUSIONS] + [['Not read in this revision', f'Manifest {m}: {t}', r, 'Not coded'] for m, t, r in NOT_READ]
-    sheet(wb, 'H Exclusions', ['Type', 'Item', 'Reason', 'Treatment'], ex, [24, 46, 56, 30])
+    ex = [list(e) for e in EXCLUSIONS] + [['Excluded after access', f'{s[0]}: {s[1]}', s[12], 'Not coded'] for s in SOURCES if not s[11].startswith('Included')]
+    ex += [['Archive manifest item', f'Manifest {m}: {t}', st, f'{sid} {inc}'.strip()] for m, t, st, sid, inc in ARCHIVE_RESOLUTION]
+    sheet(wb, 'H Exclusions', ['Type', 'Item', 'Reason or status', 'Treatment'], ex, [24, 46, 56, 30])
 
     ws = wb.create_sheet('Analysis')
     ws.sheet_view.showGridLines = False
@@ -145,12 +147,18 @@ def main(path):
         ('capacity-by-direction.csv', 'Verification and enforcement capacity by direction, arrangement level'),
         ('distribution-document-level.csv', 'Category distribution by direction, all 12 manufacturer documents (cells)'),
         ('ecosystem-role-coding.csv', 'Role-based ecosystem rules (bind whichever party consumes)'),
+        ('matched-kalmar-notice-annex.csv', 'Matched comparison: Kalmar notice and Kalmar annex for the same arrangement'),
+        ('consistency-checks.csv', 'Internal consistency review: rule flags and outcomes (238 cells, 7 rules)'),
     ]:
         h, rows = read(name)
         r = block(ws, r, title, h, rows)
     for j, w in enumerate([44, 14, 14, 14, 14, 14, 14, 12], 1):
         ws.column_dimensions[get_column_letter(j)].width = w
 
+    ws = sheet(wb, 'Mechanism', MECH_HEADER, MECH, [8, 22, 26, 20, 20, 20, 22, 22, 26, 30, 22])
+    block(ws, len(MECH) + 4, 'Decomposition of verification and enforcement (P2)', P2_HEADER, P2)
+    h, rows = read('counts.csv')
+    sheet(wb, 'Counts', h, rows, [60, 10, 70], filt=False)
     sheet(wb, 'Flow Register', FR_HEADER, applications(), [10, 26, 18, 16, 10, 34, 26, 40, 14, 30, 30, 14, 22])
     sheet(wb, 'Propositions', PROP_HEADER, [list(p) for p in PROPOSITIONS], [10, 18, 40, 56, 48, 16, 30])
 

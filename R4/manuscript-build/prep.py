@@ -2,10 +2,14 @@
 import csv, json, re, difflib
 from collections import Counter
 
-BASE = '/home/claude/r4/'
+import os
+BASE = os.path.dirname(os.path.abspath(__file__)) + '/'
 SRC = open(BASE + 'manuscript-source.txt').read()
 T = json.load(open(BASE + 'tables.json'))
-CODING = list(csv.DictReader(open('/home/claude/jeim-research/R4/evidence/source-verification/directional-coding.csv')))
+_CANDIDATES = [os.environ.get('JEIM_INTERIM_CODING', ''), BASE + '../interim/directional-coding.csv',
+               BASE + '../evidence/source-verification/directional-coding.csv',
+               '/home/claude/jeim-research/R4/evidence/source-verification/directional-coding.csv']
+CODING = list(csv.DictReader(open(next(c for c in _CANDIDATES if c and os.path.exists(c)))))
 DIMS = ['PUR', 'DER', 'ONW', 'VER', 'ENF', 'PTM', 'COM']
 DIMNAME = {'PUR': 'Purpose limitation', 'DER': 'Derived data and model use', 'ONW': 'Onward transfer and flow-down',
            'VER': 'Verification', 'ENF': 'Enforcement remedy', 'PTM': 'Post-termination', 'COM': 'Commercial position'}
@@ -14,39 +18,55 @@ MAIN = {'Restrictive': 3, 'Qualified': 2, 'Silent': 1, 'Permissive': 0}
 
 # ---------------------------------------------------------------- Table III from the master coding
 import sys
-sys.path.insert(0, '/home/claude/jeim-research/R4/master')
+for _m in (os.environ.get('JEIM_MASTER', ''), BASE + '../master', '/home/claude/jeim-research/R4/master'):
+    if _m and os.path.exists(_m):
+        sys.path.insert(0, _m)
+        break
 from master_coding import C as MC
-ARR = ['S-KOM', 'S-VTR', 'S-ABBL', 'S-ABBDP', 'S-ABBMC', 'S-SAN', 'S-KALA', 'S-CAT', 'S-BAU', 'S-DUR', 'S-IDW']
+ARR = ['S-KOM', 'S-VTR', 'S-ABBL', 'S-ABBDP', 'S-ABBMC', 'S-SAN', 'S-KALA', 'S-CAT', 'S-BAU', 'S-DUR', 'S-IDW',
+       'S-BHS', 'S-MAN104', 'S-MPP']
+NOTICES = ['S-ABBDP', 'S-ABBMC', 'S-BAU', 'S-DUR', 'S-IDW']
+CONTRACTS = [x for x in ARR if x not in NOTICES]
+
+
+def _pairs(docs, dims):
+    p = Counter()
+    for x in docs:
+        for dim in dims:
+            a, b = MC[(x, 'IN')][dim][0], MC[(x, 'OUT')][dim][0]
+            if a in MAIN and b in MAIN:
+                p['M' if MAIN[b] > MAIN[a] else 'E' if MAIN[b] == MAIN[a] else 'S'] += 1
+    return p
 
 
 def results_table():
-    # reproduction check on the interim nine-document coding
+    # reproduction check on the interim nine-document coding (uncorrected interim file)
     tot0 = {d: Counter() for d in ('SRC>MFR', 'MFR>USR')}
     for r in CODING:
         tot0[r['direction']].update(r[d] for d in DIMS if r[d] in CATS)
     assert tot0['MFR>USR']['Restrictive'] == 22 and sum(tot0['MFR>USR'].values()) == 57
     assert tot0['SRC>MFR']['Restrictive'] == 2 and sum(tot0['SRC>MFR'].values()) == 42
-    rows, tin, tout, pair = [], Counter(), Counter(), Counter()
     fmt = lambda c: f"{c['Restrictive']} / {c['Qualified']} / {c['Silent']} / {c['Permissive']} ({sum(c[k] for k in CATS)})"
+    pf = lambda p: f"{p['M']} / {p['E']} / {p['S']}"
+    rows, tin, tout = [], Counter(), Counter()
     for dim in DIMS:
         ci = Counter(MC[(x, 'IN')][dim][0] for x in ARR)
         co = Counter(MC[(x, 'OUT')][dim][0] for x in ARR)
-        p = Counter()
-        for x in ARR:
-            a, b = MC[(x, 'IN')][dim][0], MC[(x, 'OUT')][dim][0]
-            if a in MAIN and b in MAIN:
-                p['M' if MAIN[b] > MAIN[a] else 'E' if MAIN[b] == MAIN[a] else 'S'] += 1
-        tin.update(ci); tout.update(co); pair.update(p)
-        rows.append([DIMNAME[dim] + f' ({dim})', fmt(ci), fmt(co), f"{p['M']} / {p['E']} / {p['S']}"])
-    rows.append(['All dimensions', fmt(tin), fmt(tout), f"{pair['M']} / {pair['E']} / {pair['S']}"])
-    assert (pair['M'], pair['E'], pair['S']) == (21, 17, 11), pair
-    return {'caption': 'Table III. Coded governance terms by dimension and direction, eleven manufacturer arrangements',
-            'widths': [28, 26, 26, 20],
-            'header': ['Dimension', 'Inbound, protecting the source: restrictive / qualified / silent / permissive (cells)',
-                       'Outbound, protecting the data holder: restrictive / qualified / silent / permissive (cells)',
-                       'Paired comparisons: holder stronger / equal / source stronger'],
+        tin.update(ci); tout.update(co)
+        rows.append([DIMNAME[dim] + f' ({dim})', pf(_pairs(CONTRACTS, [dim])), pf(_pairs(NOTICES, [dim])), fmt(ci), fmt(co)])
+    pc, pn, pa = _pairs(CONTRACTS, DIMS), _pairs(NOTICES, DIMS), _pairs(ARR, DIMS)
+    rows.append(['All dimensions', pf(pc), pf(pn), fmt(tin), fmt(tout)])
+    assert (pc['M'], pc['E'], pc['S']) == (29, 7, 7), pc
+    assert (pn['M'], pn['E'], pn['S']) == (4, 13, 10), pn
+    assert (pa['M'], pa['E'], pa['S']) == (33, 20, 17), pa
+    return {'caption': 'Table III. Coded governance terms by dimension, direction and document type, fourteen manufacturer arrangements',
+            'widths': [24, 15, 15, 23, 23],
+            'header': ['Dimension', 'Contracts and terms (9): holder stronger / equal / source stronger',
+                       'Notices (5): holder stronger / equal / source stronger',
+                       'All, inbound (source protected): restrictive / qualified / silent / permissive (cells)',
+                       'All, outbound (holder protected): restrictive / qualified / silent / permissive (cells)'],
             'rows': rows,
-            'note': 'Note: Cells coded indeterminate, outside scope or no flow are excluded. Main ordinal scale: restrictive 3, qualified 2, silent 1, permissive 0. Sensitivity: alternative scale 20, 18, 11; silent cells excluded 8, 4, 1; contracts and terms only 17, 4, 1; without BAUER and idealworks 19, 10, 6; all twelve documents 26, 18, 12. The Kalmar annex prevails over the Kalmar notice. Source: Master database, Coding and Analysis sheets.'}
+            'note': 'Note: Paired comparisons use the ordinal scale restrictive 3, qualified 2, silent 1, permissive 0; all fourteen arrangements together give 33 / 20 / 17. Cells coded indeterminate, outside scope or no flow are excluded. Sensitivity for all arrangements: alternative scale 28 / 25 / 17; silent cells excluded 14 / 5 / 3; without BAUER and idealworks 31 / 13 / 12. The Kalmar annex prevails over the Kalmar notice. Source: Master database, Coding and Analysis sheets.'}
 
 
 TABLES = dict(T)
@@ -76,7 +96,13 @@ for chunk in re.split(r'\n\s*\n', SRC.strip()):
 json.dump(blocks, open(BASE + 'blocks.json', 'w'), ensure_ascii=False, indent=0)
 
 # ---------------------------------------------------------------- R3 baseline paragraphs
-raw = open('/home/claude/r3docx/r3-baseline.txt').read().split('\n\n')
+_R3 = os.environ.get('JEIM_R3_BASELINE', BASE + 'r3-baseline.txt')
+if not os.path.exists(_R3):
+    _R3 = '/home/claude/r3docx/r3-baseline.txt'
+if not os.path.exists(_R3):
+    print('Clean blocks written. Tracked file not prepared: the R3 baseline text is not distributed (set JEIM_R3_BASELINE).')
+    raise SystemExit(0)
+raw = open(_R3).read().split('\n\n')
 start = next(i for i, p in enumerate(raw) if p.startswith('Structured Abstract'))
 r3 = []
 for p in raw[start:]:

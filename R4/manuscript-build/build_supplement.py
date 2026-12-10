@@ -4,7 +4,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'master'))
 from docgen import heading, new, para, table
 from master_coding import C, DIMS, SUB
-from master_data import SOURCES, ARRANGEMENTS, NOT_READ
+from master_data import SOURCES, ARRANGEMENTS, ARCHIVE_RESOLUTION
+from master_mechanism import MECH, MECH_HEADER, P2, P2_HEADER
 from master_other import TECH, POLICY_CLASSES, CASES, HISTORY, EXCLUSIONS
 from master_register import applications, PROPOSITIONS
 
@@ -13,7 +14,7 @@ old = json.load(open(sys.argv[1]))
 d = new(landscape=True)
 para(d, 'Supplementary Materials', bold=True)
 para(d, 'Governing Data Flows in Servitised Manufacturing Systems: Directional Asymmetry in Protection, Verification and Enforcement')
-para(d, 'Sections S1 to S10 document the codebook, sources, codes, technical enforcement patterns, cases, version comparisons, flow register applications, sensitivity analyses, exclusions and the proposition evidence matrix. The master database workbook holds the same records with filters and the scripts that produce every count.')
+para(d, 'Sections S1 to S14 document the codebook, sources, codes, technical enforcement patterns, cases, version comparisons, flow register applications, sensitivity analyses, exclusions, the proposition evidence matrix, the mechanism-discrimination matrix, the decomposition of verification and enforcement, document-type analysis, count reconciliation and the coding validation procedure. The master database workbook holds the same records with filters and the scripts that produce every count.')
 
 heading(d, 'S1. Codebook')
 para(d, 'Each document is coded once for each direction it governs. Inbound (IN): data generated at the customer\'s asset and received by the host, with onward transfers and derivatives; protects the source. Outbound (OUT): data made available by the data holder to the user or a third party at the user\'s request; protects the holder. Role-based (ROLE): ecosystem rules binding whichever party consumes.')
@@ -90,12 +91,31 @@ for n, w in [('paired-summary.csv', [11, 3.2, 3.8, 3.2, 3.8]), ('paired-by-dimen
     h, r = rd(n)
     table(d, h, r, w)
 
-heading(d, 'S9. Exclusions, duplicates and sources not read')
+heading(d, 'S9. Exclusions, duplicates and resolution of the acquisition manifest')
 table(d, ['Type', 'Item', 'Reason', 'Treatment'],
-      [list(e) for e in EXCLUSIONS] + [['Not read', f'Manifest {m}: {t}', r, 'Not coded'] for m, t, r in NOT_READ], [4.0, 8.0, 9.0, 4.6])
+      [list(e) for e in EXCLUSIONS] + [['Excluded after access', f'{x[0]}: {x[1]}', x[12], 'Not coded'] for x in SOURCES if not x[11].startswith('Included')], [4.0, 8.0, 9.0, 4.6])
+table(d, ['Manifest item', 'Title', 'Status', 'Register ID', 'Inclusion'], [list(r) for r in ARCHIVE_RESOLUTION], [2.4, 7.4, 8.4, 3.0, 4.4])
 
 heading(d, 'S10. Proposition evidence matrix')
 table(d, ['ID', 'Label', 'Evidence for', 'Evidence against or qualifying', 'Classification', 'Scope'],
       [[p[0], p[1], p[3], p[4], p[5], p[6]] for p in PROPOSITIONS], [1.2, 3.0, 8.4, 6.6, 2.8, 3.6])
+heading(d, 'S11. Mechanism-discrimination matrix')
+para(d, 'D directly evidenced in a cited source; I inferred; U unknown. Resource dependence is not excluded by any case.')
+table(d, MECH_HEADER, MECH, [1.0, 2.6, 3.0, 2.2, 2.4, 2.4, 2.4, 2.6, 2.4, 2.6, 2.0])
+
+heading(d, 'S12. Decomposition of verification and enforcement')
+table(d, P2_HEADER, P2, [3.4, 2.0, 4.0, 4.0, 3.8, 4.2, 2.1, 2.1])
+
+heading(d, 'S13. Document type and the matched notice-contract comparison')
+para(d, 'Notices satisfy disclosure duties under Art. 3(2) and (3) of the Data Act and describe the data holder\'s purposes and retention periods; contracts allocate rights in both directions. Results are therefore reported by document type and the pooled count is descriptive only. Three corporate groups (BAUER, Dürr, idealworks) publish only notices, which is a selection effect. Two contracts (Volvo Trucks, Caterpillar) govern only the outbound direction.')
+h, r = rd('matched-kalmar-notice-annex.csv')
+table(d, h, r, [3.0, 3.0, 5.0, 5.0, 4.0])
+
+heading(d, 'S14. Count reconciliation, consistency review and validation procedure')
+h, r = rd('counts.csv')
+table(d, h, r, [10.0, 2.4, 13.2])
+h, r = rd('consistency-checks.csv')
+table(d, h, r, [2.2, 1.8, 1.8, 2.4, 5.0, 7.4, 5.0])
+para(d, 'Validation: a blind workbook samples up to three cells per stratum of dimension, direction and document type plus every cell of the contradictory and boundary documents (137 cells, seed 20261210). Claude\'s codes sit on a hidden sheet. The script validation.py reports raw agreement, Cohen\'s kappa, linearly weighted kappa on the ordinal scale and Krippendorff\'s alpha once every item has a human code. No human coding has been carried out and no agreement statistic is reported.')
 d.save(sys.argv[2])
 print('saved')

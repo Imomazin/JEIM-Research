@@ -29,7 +29,7 @@ for a in ARRANGEMENTS:
 GROUP_OF = {a[0]: a[13] for a in ARRANGEMENTS}
 CONFIG_OF = {a[0]: a[4] for a in ARRANGEMENTS}
 
-DIRECTIONAL = sorted({doc for doc, d in C if d in ('IN', 'OUT')})
+DIRECTIONAL = sorted({doc for doc, d in C if d in ('IN', 'OUT')} - {'S-MCT'})
 
 
 def write(name, header, rows):
@@ -77,12 +77,25 @@ def main():
     summary.append(['Document level, alternative scale', len(DIRECTIONAL), *m2])
     # 2. R3/R4-interim nine-document set (reproduction)
     nine = ['S-KOM', 'S-VTR', 'S-ABBL', 'S-SAN', 'S-KALN', 'S-CAT', 'S-BAU', 'S-DUR', 'S-IDW']
-    summary.append(['Interim nine-document set, main scale', 9, *paired(nine, MAIN)[0]])
-    # 3. arrangement level: Kalmar annex supersedes notice
+    summary.append(['Interim nine-document set, main scale (as corrected)', 9, *paired(nine, MAIN)[0]])
+    first = ['S-KOM', 'S-VTR', 'S-ABBL', 'S-ABBDP', 'S-ABBMC', 'S-SAN', 'S-KALA', 'S-CAT', 'S-BAU', 'S-DUR', 'S-IDW']
+    summary.append(['First expansion, eleven arrangements', 11, *paired(first, MAIN)[0]])
+    # 3. arrangement level: contract over notice; historical and template documents excluded
     arr_docs = [d for d in DIRECTIONAL if d != 'S-KALN']
     summary.append(['Arrangement level (annex over notice), main scale', len(arr_docs), *paired(arr_docs, MAIN)[0]])
     # 4. contractual documents only (exclude pre-contractual notices)
     notices = {d for d in DIRECTIONAL if SRC[d][3] in ('Pre-contractual notice', 'Data notice')}
+    tmpl = ['S-MCT']
+    summary.append(['Commission model terms (neutral template)', 1, *paired(tmpl, MAIN)[0]])
+    notice_only = [d for d in arr_docs if d in notices]
+    summary.append(['Notices only, main scale', len(notice_only), *paired(notice_only, MAIN)[0]])
+    # matched comparison: Kalmar notice against Kalmar annex for the same arrangement
+    match = []
+    for dr in ('IN', 'OUT'):
+        for dim in DIMS:
+            a, b = C[('S-KALN', dr)][dim][0], C[('S-KALA', dr)][dim][0]
+            match.append([dr, dim, a, b, 'Same' if a == b else 'Different'])
+    write('matched-kalmar-notice-annex.csv', ['Direction', 'Dimension', 'Notice', 'Annex', 'Result'], match)
     contracts = [d for d in arr_docs if d not in notices]
     summary.append(['Contracts and terms only, main scale', len(contracts), *paired(contracts, MAIN)[0]])
     # 5. drop statutory-mirroring boundary cases

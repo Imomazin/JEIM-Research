@@ -107,3 +107,22 @@ ARRANGEMENTS = [
  ('A-CNTRUST', 'T-Systems; BASF; CAAM; about 50 Chinese automotive companies', 'Automotive', 'Certificate management', 'Ecosystem-governed (local data space)', 'Not stated', 'Not stated', 'T-Systems', 'Not stated', 'Local Chinese infrastructure', 'Not stated', 'Pilot (C)', 'S-TSYS', 'CN-TRUSTED-DS'),
  ('A-SCSN', 'About 300 manufacturers; 10 service providers', 'Manufacturing supply chains', 'Orders, forecasts, drawings, measurement data', 'Decentralised foundation-governed network', 'Multiple', 'Multiple', 'Participants\' IDS connectors; foundation runs broker, CA and DAPS', 'Agreements chaired by non-profit foundation', 'Each participant', 'No central entity controlling the data (reported)', 'Reported live (B)', 'S-SCSN', 'SCSN'),
 ]
+
+# ---- second expansion
+from master_expansion import SOURCES2, ARRANGEMENTS2, ARCHIVE_STATUS  # noqa: E402
+SOURCES = SOURCES + SOURCES2
+ARRANGEMENTS = ARRANGEMENTS + ARRANGEMENTS2
+_READ_NOW = {'4': 'S-CXCAF', '5': 'S-CXONB', '7': 'S-CX0123', '8': 'S-CX0131', '9': 'S-CX0136', '10': 'S-CXGOV',
+             '13': 'S-CX0163', '15': 'S-DFA', '17': 'S-MODPROD', '20': 'S-DCMBP', '21': 'S-PCFKIT', '22': 'S-MATKIT',
+             '23': 'S-KITMD', '24': 'S-FX', '26': 'S-CX0135', '30': 'S-IDSPP', '31': 'S-IDSRBI', '36': 'S-DS40',
+             '42': 'S-THINKIT', '45': 'S-MX', '46': 'S-CFXUC', '47': 'S-DEEREUS', '48': 'S-DEEREPU', '52': 'S-MDPI',
+             '54': 'S-SIEMENS', '55': 'S-SITRA', '58': 'S-WIRPP'}
+_INC = {s[0]: s[11] for s in SOURCES}
+ARCHIVE_RESOLUTION = []
+for _m, _t, _r in NOT_READ:
+    if _m in _READ_NOW:
+        _sid = _READ_NOW[_m]
+        ARCHIVE_RESOLUTION.append((_m, _t, 'Accessed at original URL 10 Dec 2026', _sid, _INC[_sid]))
+    else:
+        ARCHIVE_RESOLUTION.append((_m, _t, ARCHIVE_STATUS.get(_m, _r), '', 'Not coded'))
+NOT_READ = []

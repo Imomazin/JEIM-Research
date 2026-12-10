@@ -102,3 +102,15 @@ EXCLUSIONS = [
  ('Preliminary coding corrected', 'batch-03-arrangements W01 direction "supplier to OEM"', 'Source does not state direction', 'Coded "not stated"'),
  ('Preliminary coding corrected', 'batch-03-arrangements W06 and W07 (Wärtsilä; Sandvik-Kalmar battery passport)', 'Not found on cited SCSN page; Sitra page not read', 'Not coded'),
 ]
+
+# ---- second expansion
+from master_expansion import HISTORY2, CASES2, TECH2  # noqa: E402
+HISTORY = HISTORY + HISTORY2
+CASES = CASES + CASES2
+TECH = TECH + TECH2
+# precise statement of the v6 failure behaviour, checked against the page on 10 Dec 2026
+TECH = [tuple(list(t[:6]) + ['Access still granted if no clearing house is specified or the log message cannot be delivered'] + list(t[7:])) if t[0] == 'USAGE_LOGGING' else
+        tuple(list(t[:6]) + ['Access still granted if the notification message cannot be sent'] + list(t[7:])) if t[0] == 'USAGE_NOTIFICATION' else t
+        for t in TECH]
+from master_expansion import FLOWS2  # noqa: E402
+FLOWS = FLOWS + FLOWS2

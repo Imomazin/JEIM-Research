@@ -218,3 +218,11 @@ SUB = {
  ('S-BAU', 'IN'): ('None', 'Statutory complaint', 'None', 'Not stated'),
  ('S-CXDEG25', 'ROLE'): ('None', 'Governing law and venue', 'None', 'Registered connector required'),
 }
+
+# ---- second expansion and consistency corrections (10 December 2026, afternoon)
+from master_expansion import CODES2, SUB2, CORRECTIONS  # noqa: E402
+for _k, _v in CODES2.items():
+    C[_k] = {d: tuple(x) for d, x in _v.items()}
+SUB.update(SUB2)
+for (_doc, _d, _dim), _new, _why in CORRECTIONS:
+    C[(_doc, _d)][_dim] = tuple(_new)

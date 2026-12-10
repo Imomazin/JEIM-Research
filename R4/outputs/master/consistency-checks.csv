@@ -1,0 +1,4 @@
+Source,Direction,Dimension,Category,Rule failed,Justification,Outcome
+S-ABBL,IN,PTM,Permissive,Permissive cites an express grant,ABB rights over pre-termination data survive,Reviewed: survival of ABB rights over pre-termination data is an express grant; code kept
+S-ABBMC,IN,ENF,Silent,Complaint-only enforcement coded qualified,No dispute or complaint procedure stated,Reviewed: notice states no complaint procedure; silent is correct; code kept
+S-CAT,OUT,VER,Restrictive to Qualified,Manual cross-document review,Records on request treated like documentation on request,Corrected

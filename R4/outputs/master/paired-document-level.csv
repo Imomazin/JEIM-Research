@@ -20,6 +20,13 @@ S-BAU,VER,Silent,Silent,Equal
 S-BAU,ENF,Qualified,Silent,Inbound stronger
 S-BAU,PTM,Qualified,Silent,Inbound stronger
 S-BAU,COM,Silent,Qualified,Outbound stronger
+S-BHS,PUR,Qualified,Silent,Inbound stronger
+S-BHS,DER,Permissive,Silent,Outbound stronger
+S-BHS,ONW,Qualified,Silent,Inbound stronger
+S-BHS,VER,Silent,Silent,Equal
+S-BHS,ENF,Qualified,Silent,Inbound stronger
+S-BHS,PTM,Permissive,Silent,Outbound stronger
+S-BHS,COM,Qualified,Qualified,Equal
 S-IDW,PUR,Silent,Silent,Equal
 S-IDW,DER,Silent,Silent,Equal
 S-IDW,ONW,Silent,Qualified,Outbound stronger
@@ -48,6 +55,20 @@ S-KOM,VER,Silent,Restrictive,Outbound stronger
 S-KOM,ENF,Silent,Restrictive,Outbound stronger
 S-KOM,PTM,Permissive,Qualified,Outbound stronger
 S-KOM,COM,Restrictive,Restrictive,Equal
+S-MAN104,PUR,Qualified,Silent,Inbound stronger
+S-MAN104,DER,Permissive,Silent,Outbound stronger
+S-MAN104,ONW,Qualified,Restrictive,Outbound stronger
+S-MAN104,VER,Silent,Silent,Equal
+S-MAN104,ENF,Silent,Qualified,Outbound stronger
+S-MAN104,PTM,Permissive,Silent,Outbound stronger
+S-MAN104,COM,Restrictive,Qualified,Inbound stronger
+S-MPP,PUR,Qualified,Permissive,Inbound stronger
+S-MPP,DER,Permissive,Restrictive,Outbound stronger
+S-MPP,ONW,Qualified,Restrictive,Outbound stronger
+S-MPP,VER,Silent,Restrictive,Outbound stronger
+S-MPP,ENF,Qualified,Restrictive,Outbound stronger
+S-MPP,PTM,Permissive,Qualified,Outbound stronger
+S-MPP,COM,Qualified,Restrictive,Outbound stronger
 S-SAN,PUR,Permissive,Restrictive,Outbound stronger
 S-SAN,DER,Permissive,Restrictive,Outbound stronger
 S-SAN,ONW,Qualified,Restrictive,Outbound stronger

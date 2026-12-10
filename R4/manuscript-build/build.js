@@ -5,7 +5,7 @@ const {
   WidthType, BorderStyle, PageOrientation, AlignmentType, Footer, PageNumber, LineRuleType, TableLayoutType, VerticalAlign,
 } = require('docx');
 
-const BASE = '/home/claude/r4/';
+const BASE = __dirname + '/';
 const mode = process.argv[2];            // 'clean' or 'tracked'
 const out = process.argv[3];
 const DATE = process.argv[4] || new Date().toISOString().replace(/\.\d+Z$/, 'Z');

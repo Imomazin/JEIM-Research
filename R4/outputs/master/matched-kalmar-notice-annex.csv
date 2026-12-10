@@ -1,0 +1,15 @@
+Direction,Dimension,Notice,Annex,Result
+IN,PUR,Permissive,Qualified,Different
+IN,DER,Permissive,Permissive,Same
+IN,ONW,Qualified,Qualified,Same
+IN,VER,Silent,Silent,Same
+IN,ENF,Qualified,Silent,Different
+IN,PTM,Permissive,Permissive,Same
+IN,COM,Silent,Restrictive,Different
+OUT,PUR,Qualified,Qualified,Same
+OUT,DER,Restrictive,Restrictive,Same
+OUT,ONW,Restrictive,Restrictive,Same
+OUT,VER,Silent,Qualified,Different
+OUT,ENF,Silent,Qualified,Different
+OUT,PTM,Silent,Silent,Same
+OUT,COM,Restrictive,Restrictive,Same
