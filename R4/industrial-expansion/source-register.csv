@@ -1,0 +1,12 @@
+source_id,url,evidence_type
+IDS-v5,https://international-data-spaces-association.github.io/DataspaceConnector/Documentation/v5/UsageControl,technical documentation
+IDS-v6,https://international-data-spaces-association.github.io/DataspaceConnector/Documentation/v6/UsageControl,technical documentation
+IDS-rulebook,https://kb.internationaldataspaces.org/external/rulebook/105_Policies/,normative
+IDS-position,https://internationaldataspaces.org/wp-content/uploads/dlm_uploads/IDSA-Position-Paper-Usage-Control-in-the-IDS-V3..pdf,technical architecture
+CX-2025,https://catenax-ev.github.io/assets/files/2025_09_DataExchangeGovernance-af1ce45a80cea1b10e539de280430d96.pdf,normative
+CX-2024,https://protected-files.catena-x.net/240607_Catena-X_Data_Exchange_Governance_v1.0.pdf,normative
+CX-framework,https://catenax-ev.github.io/docs/next/regulatory-framework/governance-framework,normative
+CX-onboarding,https://catena-x.net/wp-content/uploads/2025/04/OnboardingGuide_LargeEnterprises_V1.1.pdf,guidance
+CX-certification,https://catena-x.net/wp-content/uploads/2025/04/CatenaX_CAF_Handbook_Eng_Release-Jupiter-1.pdf,certification
+CX-operating,https://catena-x.net/fileadmin/user_upload/Publikationen_und_WhitePaper_des_Vereins/CX_Operating_Modelv2.1_final.pdf,normative
+CX-usecases,https://www.cofinity-x.com/use-case-explorer,use case descriptions
