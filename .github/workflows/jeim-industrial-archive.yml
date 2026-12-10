@@ -1,0 +1,43 @@
+name: JEIM industrial source archive
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/jeim-industrial-archive.yml'
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Acquire sources
+        run: |
+          mkdir -p archive
+          python - <<'PY'
+          import concurrent.futures, hashlib, json, pathlib, urllib.request
+          urls=pathlib.Path('R4/industrial-expansion/archive-source-urls.txt').read_text().splitlines()
+          def get(item):
+              i,u=item
+              r={'id':i,'url':u}
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'JEIM academic research evidence archive'}),timeout=25) as f:
+                      b=f.read(30000001)
+                      if len(b)>30000000: raise ValueError('size limit')
+                      ct=f.headers.get_content_type()
+                      ext='.pdf' if b.startswith(b'%PDF') else '.html' if ct=='text/html' else '.bin'
+                      p=pathlib.Path('archive')/(str(i)+ext)
+                      p.write_bytes(b)
+                      r.update(file=p.name,bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),content_type=ct,final_url=f.url,status='downloaded_unreviewed')
+              except Exception as e: r.update(status='failed',error=str(e))
+              return r
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex: rows=list(ex.map(get,enumerate(urls,1)))
+          pathlib.Path('archive/manifest.json').write_text(json.dumps(rows,indent=2))
+          print(json.dumps(rows,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: industrial-original-source-archive
+          path: archive/
+          retention-days: 90
